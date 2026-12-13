@@ -1,0 +1,192 @@
+.cv-page {
+  min-height: 100vh;
+  padding: 24px;
+  background: var(--surface-soft);
+}
+
+.cv-toolbar {
+  display: flex;
+  max-width: 850px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin: 0 auto 18px;
+}
+
+.cv-document {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 48px 56px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.cv-heading {
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--accent);
+}
+
+.cv-heading .eyebrow {
+  margin-bottom: 6px;
+}
+
+.cv-heading h1 {
+  margin: 0;
+  font-family: Manrope, 'Noto Sans Arabic', sans-serif;
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: 1.15;
+}
+
+.cv-tagline {
+  margin: 5px 0 0;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cv-section {
+  margin-top: 22px;
+  break-inside: avoid;
+}
+
+.cv-section h2 {
+  margin: 0 0 9px;
+  font-family: Manrope, 'Noto Sans Arabic', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.cv-section > p,
+.cv-role > p:not(.cv-org),
+.cv-list {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.cv-role {
+  margin-top: 14px;
+  break-inside: avoid;
+}
+
+.cv-role h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.cv-org {
+  margin: 1px 0 4px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cv-list {
+  display: grid;
+  gap: 3px;
+  padding-inline-start: 18px;
+}
+
+.cv-skills {
+  line-height: 1.8 !important;
+}
+
+.cv-languages {
+  margin-top: 18px;
+}
+
+[dir='rtl'] .cv-heading h1,
+[dir='rtl'] .cv-section h2 {
+  letter-spacing: 0;
+}
+
+@media (max-width: 600px) {
+  .cv-page {
+    padding: 12px;
+  }
+
+  .cv-document {
+    padding: 28px 22px;
+  }
+
+  .cv-toolbar {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 13mm 15mm;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  .cv-page {
+    --bg: #fff;
+    --surface: #fff;
+    --surface-soft: #fff;
+    --ink: #172a27;
+    --muted: #4e5e58;
+    --line: #dce2dc;
+    --accent: #176b5b;
+    --shadow: none;
+    padding: 0;
+    background: #fff;
+    color: #172a27;
+    font-size: 11pt;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .cv-toolbar {
+    display: none;
+  }
+
+  .cv-document {
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+  }
+
+  .cv-heading h1 {
+    font-size: 25pt;
+  }
+
+  .cv-section {
+    margin-top: 13pt;
+  }
+
+  .cv-role {
+    margin-top: 8pt;
+  }
+
+  .cv-section > p,
+  .cv-role > p:not(.cv-org),
+  .cv-list {
+    font-size: 9pt;
+    line-height: 1.45;
+  }
+
+  .cv-role h3 {
+    font-size: 10pt;
+  }
+
+  .cv-org {
+    font-size: 8.5pt;
+  }
+}

@@ -1,0 +1,122 @@
+.career-list,
+.education-list {
+  display: grid;
+  gap: 14px;
+}
+
+.career-card,
+.education-card,
+.certificate-category {
+  padding: 27px 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.career-card h3,
+.education-card h3,
+.certificate-category h3 {
+  margin: 8px 0 5px;
+  font-family: Manrope, 'Noto Sans Arabic', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.35;
+}
+
+.career-org {
+  margin: 0;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.career-duties {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding-inline-start: 20px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.skills-section {
+  padding-top: 20px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.skill-item {
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.certificate-category {
+  min-height: 160px;
+}
+
+.certificate-category h3 {
+  margin-top: 20px;
+  font-size: 20px;
+}
+
+.certificate-category p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.certificate-grid {
+  margin-top: 24px;
+}
+
+.editorial-note {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .career-card,
+  .education-card,
+  .certificate-category {
+    padding: 22px;
+  }
+
+  .career-card h3,
+  .education-card h3 {
+    font-size: 19px;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-actions {
+    justify-content: flex-start;
+  }
+}
+
+[dir='rtl'] .career-card h3,
+[dir='rtl'] .education-card h3,
+[dir='rtl'] .certificate-category h3 {
+  letter-spacing: 0;
+}
