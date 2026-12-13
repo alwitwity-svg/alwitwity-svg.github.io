@@ -21,6 +21,9 @@
     translations.forEach((element) => {
       element.textContent = element.dataset[useArabic ? 'ar' : 'en'].replaceAll('\\n', '\n');
     });
+    document.querySelectorAll('[data-placeholder-en][data-placeholder-ar]').forEach((element) => {
+      element.placeholder = element.dataset[useArabic ? 'placeholderAr' : 'placeholderEn'];
+    });
     if (languageButton) {
       languageButton.textContent = useArabic ? 'English' : 'عربي';
       languageButton.setAttribute('aria-label', useArabic ? 'Switch to English' : 'Switch to Arabic');
@@ -64,6 +67,33 @@
       menuButton?.setAttribute('aria-expanded', 'false');
     }
   });
+
+  const certificateSearch = document.querySelector('[data-cert-search]');
+  const certificateFilter = document.querySelector('[data-cert-filter]');
+  const certificateCards = [...document.querySelectorAll('[data-cert-card]')];
+  const certificateEmpty = document.querySelector('[data-cert-empty]');
+  function filterCertificates() {
+    const query = certificateSearch?.value.trim().toLocaleLowerCase() || '';
+    const category = certificateFilter?.value || 'all';
+    let visibleCount = 0;
+    certificateCards.forEach((card) => {
+      const searchableText = [
+        card.dataset.search,
+        card.textContent,
+        ...[...card.querySelectorAll('[data-en][data-ar]')].flatMap((element) => [
+          element.dataset.en,
+          element.dataset.ar
+        ])
+      ].join(' ').toLocaleLowerCase();
+      const matches = (category === 'all' || card.dataset.category === category)
+        && searchableText.includes(query);
+      card.hidden = !matches;
+      if (matches) visibleCount += 1;
+    });
+    if (certificateEmpty) certificateEmpty.hidden = visibleCount > 0;
+  }
+  certificateSearch?.addEventListener('input', filterCertificates);
+  certificateFilter?.addEventListener('change', filterCertificates);
 
   const CONTACT_EMAIL = 'ahmed@gmail.com';
   const form = document.querySelector('[data-contact-form]');
