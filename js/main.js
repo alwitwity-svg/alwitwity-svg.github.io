@@ -65,23 +65,14 @@
     }
   });
 
-  // Set a real address here to enable the static site's email-draft contact form.
-  const CONTACT_EMAIL = '';
+  const CONTACT_EMAIL = 'ahmed@gmail.com';
   const form = document.querySelector('[data-contact-form]');
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
-    const status = document.querySelector('[data-contact-status]');
-    if (!CONTACT_EMAIL) {
-      if (status) {
-        status.textContent = root.lang === 'ar'
-          ? 'لم يُضف عنوان بريد إلكتروني بعد. يرجى استخدام وسيلة التواصل المعروضة أو إعداد CONTACT_EMAIL في js/main.js.'
-          : 'No contact email has been configured yet. Please use the contact channel shown on this site or set CONTACT_EMAIL in js/main.js.';
-      }
-      return;
-    }
     const data = new FormData(form);
     const subject = `Portfolio inquiry from ${data.get('name')}`;
     const message = `${data.get('message')}\n\nFrom: ${data.get('name')} (${data.get('email')})`;
-    window.location.href = `mailto:${encodeURIComponent(CONTACT_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+    const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+    window.location.assign(mailto);
   });
 })();
