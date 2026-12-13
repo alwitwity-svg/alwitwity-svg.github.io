@@ -19,7 +19,7 @@
     root.lang = useArabic ? 'ar' : 'en';
     root.dir = useArabic ? 'rtl' : 'ltr';
     translations.forEach((element) => {
-      element.textContent = element.dataset[useArabic ? 'ar' : 'en'];
+      element.textContent = element.dataset[useArabic ? 'ar' : 'en'].replaceAll('\\n', '\n');
     });
     if (languageButton) {
       languageButton.textContent = useArabic ? 'English' : 'عربي';
