@@ -6,6 +6,7 @@
   const menuButton = document.querySelector('[data-menu-toggle]');
   const nav = document.querySelector('.primary-nav');
   const translations = [...document.querySelectorAll('[data-en][data-ar]')];
+  const fixedLanguage = root.dataset.fixedLanguage;
 
   const getPreference = (key) => {
     try { return window.localStorage.getItem(key); } catch { return null; }
@@ -15,7 +16,7 @@
   };
 
   function setLanguage(language) {
-    const useArabic = language === 'ar';
+    const useArabic = fixedLanguage ? fixedLanguage === 'ar' : language === 'ar';
     root.lang = useArabic ? 'ar' : 'en';
     root.dir = useArabic ? 'rtl' : 'ltr';
     translations.forEach((element) => {

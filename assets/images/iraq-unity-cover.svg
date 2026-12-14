@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">جنوب العراق يتمسك بوحدة العراق</title>
+  <desc id="description">تصميم غلاف تجريدي يعكس خريطة العراق والوحدة الوطنية.</desc>
+  <rect width="1200" height="675" fill="#f6f7f4"/>
+  <circle cx="956" cy="145" r="230" fill="#d9ec94" opacity=".55"/>
+  <circle cx="180" cy="590" r="260" fill="#176b5b" opacity=".08"/>
+  <path d="M736 105l67 46 91-19 58 73 99 35-13 97 61 89-80 45-23 91-96-5-65 76-86-38-82 30-73-81-92-10-31-92-82-44 31-90-36-83 73-62 33-84 90 8 66-67z" fill="#fff" stroke="#176b5b" stroke-width="10"/>
+  <path d="M693 216l104 44 55 87-54 96-121-22-58-83z" fill="#df815e" opacity=".82"/>
+  <path d="M610 190l83 26-16 205-58-83z" fill="#176b5b" opacity=".72"/>
+  <text x="70" y="535" fill="#172a27" font-family="Noto Sans Arabic, Arial, sans-serif" font-size="56" font-weight="700">جنوب العراق يتمسك</text>
+  <text x="70" y="602" fill="#176b5b" font-family="Noto Sans Arabic, Arial, sans-serif" font-size="56" font-weight="700">بوحدة العراق</text>
+  <text x="70" y="85" fill="#61706b" font-family="Noto Sans Arabic, Arial, sans-serif" font-size="18" font-weight="700">الأرشيف الشخصي · أحمد جواد وتوت</text>
+</svg>
