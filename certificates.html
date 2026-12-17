@@ -3,101 +3,671 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Certificates — Ahmed Jawad Witwit</title>
+
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/professional.css">
+
   <script src="js/main.js" defer></script>
+
   <style>
-    .cert-list { margin-top: 1.2rem; display: grid; gap: .8rem; border-top: 1px solid var(--line); padding-top: 1rem; }
-    .cert-item { padding: .75rem .9rem; border-radius: 8px; background: rgba(0,0,0,.02); border: 1px solid var(--line); }
-    .cert-item h4 { margin: 0 0 .25rem; font-size: .96rem; }
-    .cert-meta { margin: 0 0 .45rem; font-size: .84rem; color: var(--muted); }
-    .cert-links { display: flex; gap: .8rem; font-size: .83rem; font-weight: 600; }
-    .cert-links a { color: var(--accent); text-decoration: none; }
-    .cert-links a:hover { text-decoration: underline; }
+    /* Certificate gallery */
+    .certificate-category {
+      margin-bottom: 2rem;
+      min-width: 0;
+    }
+
+    .certificate-category > h3 {
+      margin: .5rem 0 1rem;
+    }
+
+    .cert-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line, #ddd);
+    }
+
+    .cert-item {
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--line, #ddd);
+      background: var(--card, #fff);
+      box-shadow: 0 4px 15px rgba(0,0,0,.06);
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .cert-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0,0,0,.12);
+    }
+
+    .cert-image-button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      border: 0;
+      background: #edf2f7;
+      cursor: zoom-in;
+    }
+
+    .cert-image {
+      display: block;
+      width: 100%;
+      height: 210px;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .cert-body {
+      padding: 15px;
+    }
+
+    .cert-item h4 {
+      margin: 0 0 .5rem;
+      font-size: .96rem;
+      line-height: 1.6;
+    }
+
+    .cert-meta {
+      margin: 0 0 .8rem;
+      font-size: .84rem;
+      color: var(--muted, #687586);
+    }
+
+    .cert-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .7rem;
+      font-size: .83rem;
+      font-weight: 600;
+    }
+
+    .cert-links a {
+      color: var(--accent, #1769aa);
+      text-decoration: none;
+    }
+
+    .cert-links a:hover {
+      text-decoration: underline;
+    }
+
+    .image-fallback {
+      min-height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: #54677a;
+      font-weight: bold;
+    }
+
+    /* Image viewer */
+    .cert-modal {
+      width: min(1100px, 95vw);
+      max-width: 95vw;
+      max-height: 90vh;
+      padding: 18px;
+      border: 0;
+      border-radius: 12px;
+      background: #fff;
+      color: #24384d;
+    }
+
+    .cert-modal::backdrop {
+      background: rgba(0, 0, 0, .85);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .modal-close {
+      border: 0;
+      background: #173b60;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .modal-image {
+      display: block;
+      max-width: 100%;
+      max-height: 70vh;
+      margin: auto;
+      object-fit: contain;
+    }
+
+    .cert-image-button:focus-visible,
+    .modal-close:focus-visible {
+      outline: 3px solid #e5af49;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 650px) {
+      .cert-list {
+        grid-template-columns: 1fr;
+      }
+
+      .cert-image {
+        height: 250px;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <header class="site-header">
-    <a class="brand" href="index.html"><span class="brand-mark">AW</span><span>Ahmed Jawad Witwit</span></a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" data-menu-toggle>
-      <span aria-hidden="true">☰</span>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">AW</span>
+    <span>Ahmed Jawad Witwit</span>
+  </a>
+
+  <button
+    class="menu-toggle"
+    aria-expanded="false"
+    aria-controls="primary-nav"
+    data-menu-toggle>
+    <span aria-hidden="true">☰</span>
+  </button>
+
+  <nav id="primary-nav" class="primary-nav">
+    <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
+    <a href="about.html" data-en="About" data-ar="نبذة عني">About</a>
+    <a href="experience.html" data-en="Experience" data-ar="الخبرة">Experience</a>
+    <a class="active" href="certificates.html"
+       data-en="Certificates" data-ar="الشهادات">Certificates</a>
+    <a href="education.html" data-en="Education" data-ar="التعليم">Education</a>
+    <a href="projects.html" data-en="Projects" data-ar="المشاريع">Projects</a>
+    <a href="blog.html" data-en="Writing" data-ar="مقالات">Writing</a>
+    <a href="contact.html" data-en="Contact" data-ar="تواصل">Contact</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="icon-button" type="button"
+            data-theme-toggle aria-label="Toggle theme">◐</button>
+    <button class="language-toggle" type="button"
+            data-language-toggle>عربي</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero page-width">
+    <p class="eyebrow"
+       data-en="PROFESSIONAL DEVELOPMENT"
+       data-ar="التطوير المهني">
+       PROFESSIONAL DEVELOPMENT
+    </p>
+
+    <h1
+      data-en="Professional Certificates & Training"
+      data-ar="الشهادات المهنية والبرامج التدريبية">
+      Professional Certificates & Training
+    </h1>
+
+    <p
+      data-en="Explore my professional certificates across artificial intelligence, humanitarian action, governance, international relations and management."
+      data-ar="استعرض شهاداتي المهنية في الذكاء الاصطناعي والعمل الإنساني والحوكمة والعلاقات الدولية والإدارة.">
+      Explore my professional certificates across artificial
+      intelligence, humanitarian action, governance,
+      international relations and management.
+    </p>
+  </section>
+
+  <section class="page-width section-block">
+    <div class="card-grid two certificate-grid"
+         id="certs-container">
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="page-width footer-inner">
+    <a class="footer-brand" href="index.html">
+      Ahmed Jawad Witwit
+    </a>
+    <span>© <span data-year></span> Ahmed Jawad Witwit</span>
+  </div>
+</footer>
+
+<!-- Enlarged certificate viewer -->
+<dialog class="cert-modal" id="certModal">
+  <div class="modal-header">
+    <h3 id="modalTitle"></h3>
+    <button class="modal-close" id="modalClose" type="button">
+      ✕
     </button>
-    <nav id="primary-nav" class="primary-nav">
-      <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
-      <a href="about.html" data-en="About" data-ar="نبذة عني">About</a>
-      <a href="experience.html" data-en="Experience" data-ar="الخبرة">Experience</a>
-      <a class="active" href="certificates.html" data-en="Certificates" data-ar="الشهادات">Certificates</a>
-      <a href="education.html" data-en="Education" data-ar="التعليم">Education</a>
-      <a href="projects.html" data-en="Projects" data-ar="المشاريع">Projects</a>
-      <a href="blog.html" data-en="Writing" data-ar="مقالات">Writing</a>
-      <a href="contact.html" data-en="Contact" data-ar="تواصل">Contact</a>
-    </nav>
-    <div class="header-actions">
-      <button class="icon-button" type="button" data-theme-toggle>◐</button>
-      <button class="language-toggle" type="button" data-language-toggle>عربي</button>
-    </div>
-  </header>
-  <main id="main">
-    <section class="page-hero page-width">
-      <p class="eyebrow" data-en="PROFESSIONAL DEVELOPMENT" data-ar="التطوير المهني">PROFESSIONAL DEVELOPMENT</p>
-      <h1 data-en="Learning for accountable leadership and delivery." data-ar="تعلّم يدعم القيادة والتنفيذ المسؤول.">Learning for accountable leadership and delivery.</h1>
-    </section>
-    <section class="page-width section-block">
-      <div class="card-grid two certificate-grid" id="certs-container"></div>
-    </section>
-  </main>
-  <footer class="site-footer">
-    <div class="page-width footer-inner">
-      <a class="footer-brand" href="index.html">Ahmed Jawad Witwit</a>
-      <span>© <span data-year></span> Ahmed Jawad Witwit</span>
-    </div>
-  </footer>
-  <script>
-    const cats = [
-      { n: "01", en: "Artificial Intelligence & Digital Skills", ar: "الذكاء الاصطناعي والمهارات الرقمية", list: [
-        ["AI Essentials", "أساسيات الذكاء الاصطناعي", "University of Oxford · Nov 2026", "جامعة أكسفورد · نوفمبر 2026", "page_32.jpg", "https://coursera.org"],
-        ["AI Fundamentals", "مبادئ الذكاء الاصطناعي", "Google · Nov 2026", "جوجل · نوفمبر 2026", "page_28.jpg", "https://coursera.org"],
-        ["Uncover Your Transferable Skills with AI", "اكتشاف المهارات القابلة للنقل بالذكاء الاصطناعي", "Google · Oct 2026", "جوجل · أكتوبر 2026", "page_35.jpg", "https://coursera.org"],
-        ["AI for Employment Specialization", "تخصص الذكاء الاصطناعي للتوظيف", "Edraak · Oct 2026", "إدراك · أكتوبر 2026", "page_27.jpg", ""],
-        ["Beyond Artificial Intelligence", "ما بعد الذكاء الاصطناعي", "Edraak · Oct 2026", "إدراك · أكتوبر 2026", "page_26.jpg", ""],
-        ["Prompt Engineering, Ethics & Bias", "هندسة الأوامر والأخلاقيات والتحيز", "Edraak · Oct 2026", "إدراك · أكتوبر 2026", "page_31.jpg", ""],
-        ["AI in the Workplace", "الذكاء الاصطناعي في مكان العمل", "Edraak · Oct 2026", "إدراك · أكتوبر 2026", "page_39.jpg", ""],
-        ["Intro to AI & Generative AI", "مقدمة في الذكاء الاصطناعي التوليدي", "Edraak · Sep 2026", "إدراك · سبتمبر 2026", "page_40.jpg", ""],
-        ["Information Design Basics", "أساسيات تصميم المعلومات", "Edraak · Sep 2026", "إدراك · سبتمبر 2026", "page_29.jpg", ""]
-      ]},
-      { n: "02", en: "Humanitarian & Project Management", ar: "العمل الإنساني وإدارة المشاريع", list: [
-        ["Humanitarian Futures and Foresight", "استشراف المستقبل الإنساني", "Kaya Academy · Jan 2019", "أكاديمية القيادة الإنسانية · يناير 2019", "page_13.jpg", ""],
-        ["Sphere Handbook in Action", "دليل اسفير العملي", "Kaya Academy · Jan 2019", "أكاديمية القيادة الإنسانية · يناير 2019", "page_12.jpg", ""],
-        ["Planning, Monitoring and HACT", "التخطيط والرصد والنهج المنسق للتحويلات النقدية", "UNICEF Iraq · Oct 2018", "اليونيسف · أكتوبر 2018", "page_11.jpg", ""],
-        ["Human Rights Reporting", "كتابة التقارير حول حقوق الإنسان", "IWPR · Jan 2012", "معهد صحافة الحرب والسلام · يناير 2012", "page_10.jpg", ""],
-        ["Protection of Human Rights Defenders", "حماية المدافعين عن حقوق الإنسان", "People in Need & EU · May 2011", "الناس في حاجة والاتحاد الأوروبي · مايو 2011", "page_06.jpg", ""],
-        ["Nonviolent Social Change", "التنظيم من أجل التغيير الاجتماعي اللاعنفي", "NOVACT · Sep 2013", "NOVACT · سبتمبر 2013", "page_08.jpg", ""],
-        ["ToT on Agribusiness Management", "تدريب المدربين في المشاريع الزراعية", "USAID Inma · Dec 2010", "USAID إنماء · ديسمبر 2010", "page_07.jpg", ""],
-        ["Project Management Training", "إدارة المشاريع", "USAID Tijara · Sep 2010", "USAID تجارة · سبتمبر 2010", "page_18.jpg", ""],
-        ["Human Resource Management", "إدارة الموارد البشرية", "USAID Tijara · Jun 2010", "USAID تجارة · يونيو 2010", "page_17.jpg", ""]
-      ]},
-      { n: "03", en: "Governance & Democratic Participation", ar: "الحوكمة والمشاركة الديمقراطية", list: [
-        ["Global Diplomacy: the UN in the World", "الدبلوماسية العالمية: الأمم المتحدة في العالم", "SOAS Univ. of London · Nov 2026", "جامعة لندن SOAS · نوفمبر 2026", "page_34.jpg", "https://coursera.org"],
-        ["International Relations", "العلاقات الدولية", "Alison · Oct 2026", "أليسون · أكتوبر 2026", "page_36.jpg", "https://alison.com"],
-        ["Concepts in International Relations", "مفاهيم ونظريات في العلاقات الدولية", "Open University · Sep 2026", "الجامعة المفتوحة · سبتمبر 2026", "page_24.jpg", ""],
-        ["Introducing International Relations", "مقدمة في العلاقات الدولية", "Open University · Sep 2026", "الجامعة المفتوحة · سبتمبر 2026", "page_22.jpg", ""],
-        ["Inclusive Local Governance", "حكم محلي شامل وشفاف", "FBA & IRFAD · 2022", "أكاديمية فولك برنادوت · 2022", "page_03.jpg", ""],
-        ["Enhancing Democracy in Iraq", "تعزيز الديمقراطية في العراق", "Iraqi Al-Amal & NPA · Sep 2018", "جمعية الأمل · سبتمبر 2018", "page_04.jpg", ""],
-        ["Leaders for Democracy Fellowship", "زمالة قادة الديمقراطية", "U.S. Dept of State · Dec 2016", "الخارجية الأمريكية · ديسمبر 2016", "page_05.jpg", ""],
-        ["Conflict Analysis & Resolution", "تحليل وحل النزاعات", "George Mason Univ. · Dec 2016", "جامعة جورج ميسون · ديسمبر 2016", "page_01.jpg", ""],
-        ["Academic Residency", "الإقامة الأكاديمية لزمالة قادة الديمقراطية", "Univ. of Virginia · Oct 2016", "جامعة فرجينيا · أكتوبر 2016", "page_02.jpg", ""],
-        ["Political Process Monitoring", "مراقبة العملية السياسية", "NDI · Feb 2011", "المعهد الديمقراطي الوطني · فبراير 2011", "page_09.jpg", ""]
-      ]},
-      { n: "04", en: "Financial Governance & Business", ar: "الحوكمة المالية وإدارة الأعمال", list: [
-        ["Business Process Management", "إدارة العمليات التجارية", "Edraak · Oct 2026", "إدراك · أكتوبر 2026", "page_30.jpg", ""],
-        ["Hotel Services Development", "تطوير الفنون الفندقية", "Najaf Chamber · Jan 2011", "غرفة تجارة النجف · يناير 2011", "page_19.jpg", ""],
-        ["Microsoft Unlimited Potential", "شهادة مايكروسوفت", "Al-Qadisiyah Univ. · 2009", "جامعة القادسية · 2009", "page_20.jpg", ""],
-        ["Iraqi Businessmen Union", "عضوية اتحاد رجال الأعمال العراقيين", "Baghdad · May 2007", "بغداد · مايو 2007", "page_15.jpg", ""],
-        ["Certificate of Appreciation", "شهادة تقدير — القوات متعددة الجنسيات", "Dominican Task Force · Apr 2004", "قوات الدومينيكان · أبريل 2004", "page_14.jpg", ""]
-      ]}
-    ];
-    document.getElementById("certs-container").innerHTML = cats.map(g => `<article class="certificate-category"><span class="card-number">${g.n}</span><h3 data-en="${g.en}" data-ar="${g.ar}">${g.en}</h3><div class="cert-list">${g.list.map(i => `<div class="cert-item"><h4 data-en="${i[0]}" data-ar="${i[1]}">${i[0]}</h4><p class="cert-meta" data-en="${i[2]}" data-ar="${i[3]}">${i[2]}</p><div class="cert-links"><a href="certificates/${i[4]}" target="_blank" data-en="View Certificate ↗" data-ar="عرض الشهادة ↗">View Certificate ↗</a>${i[5] ? `<a href="${i[5]}" target="_blank" rel="noopener" data-en="Verify ↗" data-ar="تحقق ↗">Verify ↗</a>` : ""}</div></div>`).join("")}</div></article>`).join("");
-  </script>
+  </div>
+
+  <img class="modal-image" id="modalImage" alt="">
+</dialog>
+
+<script>
+"use strict";
+
+const cats = [
+  {
+    n: "01",
+    en: "Artificial Intelligence & Digital Skills",
+    ar: "الذكاء الاصطناعي والمهارات الرقمية",
+    list: [
+      ["AI Essentials", "أساسيات الذكاء الاصطناعي",
+       "University of Oxford · Nov 2026",
+       "جامعة أكسفورد · نوفمبر 2026",
+       "page_32.jpg", "https://coursera.org/"],
+
+      ["AI Fundamentals", "مبادئ الذكاء الاصطناعي",
+       "Google · Nov 2026",
+       "جوجل · نوفمبر 2026",
+       "page_28.jpg", "https://coursera.org/"],
+
+      ["Uncover Your Transferable Skills with AI",
+       "اكتشاف المهارات القابلة للنقل بالذكاء الاصطناعي",
+       "Google · Oct 2026",
+       "جوجل · أكتوبر 2026",
+       "page_35.jpg", "https://coursera.org/"],
+
+      ["AI for Employment Specialization",
+       "تخصص الذكاء الاصطناعي للتوظيف",
+       "Edraak · Oct 2026",
+       "إدراك · أكتوبر 2026",
+       "page_27.jpg", ""],
+
+      ["Beyond Artificial Intelligence",
+       "ما بعد الذكاء الاصطناعي",
+       "Edraak · Oct 2026",
+       "إدراك · أكتوبر 2026",
+       "page_26.jpg", ""],
+
+      ["Prompt Engineering, Ethics & Bias",
+       "هندسة الأوامر والأخلاقيات والتحيز",
+       "Edraak · Oct 2026",
+       "إدراك · أكتوبر 2026",
+       "page_31.jpg", ""],
+
+      ["AI in the Workplace",
+       "الذكاء الاصطناعي في مكان العمل",
+       "Edraak · Oct 2026",
+       "إدراك · أكتوبر 2026",
+       "page_39.jpg", ""],
+
+      ["Intro to AI & Generative AI",
+       "مقدمة في الذكاء الاصطناعي التوليدي",
+       "Edraak · Sep 2026",
+       "إدراك · سبتمبر 2026",
+       "page_40.jpg", ""],
+
+      ["Information Design Basics",
+       "أساسيات تصميم المعلومات",
+       "Edraak · Sep 2026",
+       "إدراك · سبتمبر 2026",
+       "page_29.jpg", ""]
+    ]
+  },
+
+  {
+    n: "02",
+    en: "Humanitarian & Project Management",
+    ar: "العمل الإنساني وإدارة المشاريع",
+    list: [
+      ["Humanitarian Futures and Foresight",
+       "استشراف المستقبل الإنساني",
+       "Kaya Academy · Jan 2019",
+       "أكاديمية القيادة الإنسانية · يناير 2019",
+       "page_13.jpg", ""],
+
+      ["Sphere Handbook in Action",
+       "دليل اسفير العملي",
+       "Kaya Academy · Jan 2019",
+       "أكاديمية القيادة الإنسانية · يناير 2019",
+       "page_12.jpg", ""],
+
+      ["Planning, Monitoring and HACT",
+       "التخطيط والرصد والنهج المنسق للتحويلات النقدية",
+       "UNICEF Iraq · Oct 2018",
+       "اليونيسف · أكتوبر 2018",
+       "page_11.jpg", ""],
+
+      ["Human Rights Reporting",
+       "كتابة التقارير حول حقوق الإنسان",
+       "IWPR · Jan 2012",
+       "معهد صحافة الحرب والسلام · يناير 2012",
+       "page_10.jpg", ""],
+
+      ["Protection of Human Rights Defenders",
+       "حماية المدافعين عن حقوق الإنسان",
+       "People in Need & EU · May 2011",
+       "الناس في حاجة والاتحاد الأوروبي · مايو 2011",
+       "page_06.jpg", ""],
+
+      ["Nonviolent Social Change",
+       "التنظيم من أجل التغيير الاجتماعي اللاعنفي",
+       "NOVACT · Sep 2013",
+       "NOVACT · سبتمبر 2013",
+       "page_08.jpg", ""],
+
+      ["ToT on Agribusiness Management",
+       "تدريب المدربين في المشاريع الزراعية",
+       "USAID Inma · Dec 2010",
+       "USAID إنماء · ديسمبر 2010",
+       "page_07.jpg", ""],
+
+      ["Project Management Training",
+       "إدارة المشاريع",
+       "USAID Tijara · Sep 2010",
+       "USAID تجارة · سبتمبر 2010",
+       "page_18.jpg", ""],
+
+      ["Human Resource Management",
+       "إدارة الموارد البشرية",
+       "USAID Tijara · Jun 2010",
+       "USAID تجارة · يونيو 2010",
+       "page_17.jpg", ""]
+    ]
+  },
+
+  {
+    n: "03",
+    en: "Governance & Democratic Participation",
+    ar: "الحوكمة والمشاركة الديمقراطية",
+    list: [
+      ["Global Diplomacy: the UN in the World",
+       "الدبلوماسية العالمية: الأمم المتحدة في العالم",
+       "SOAS Univ. of London · Nov 2026",
+       "جامعة لندن SOAS · نوفمبر 2026",
+       "page_34.jpg", "https://coursera.org/"],
+
+      ["International Relations",
+       "العلاقات الدولية",
+       "Alison · Oct 2026",
+       "أليسون · أكتوبر 2026",
+       "page_36.jpg", "https://alison.com/"],
+
+      ["Concepts in International Relations",
+       "مفاهيم ونظريات في العلاقات الدولية",
+       "Open University · Sep 2026",
+       "الجامعة المفتوحة · سبتمبر 2026",
+       "page_24.jpg", ""],
+
+      ["Introducing International Relations",
+       "مقدمة في العلاقات الدولية",
+       "Open University · Sep 2026",
+       "الجامعة المفتوحة · سبتمبر 2026",
+       "page_22.jpg", ""],
+
+      ["Inclusive Local Governance",
+       "حكم محلي شامل وشفاف",
+       "FBA & IRFAD · 2022",
+       "أكاديمية فولك برنادوت · 2022",
+       "page_03.jpg", ""],
+
+      ["Enhancing Democracy in Iraq",
+       "تعزيز الديمقراطية في العراق",
+       "Iraqi Al-Amal & NPA · Sep 2018",
+       "جمعية الأمل · سبتمبر 2018",
+       "page_04.jpg", ""],
+
+      ["Leaders for Democracy Fellowship",
+       "زمالة قادة الديمقراطية",
+       "U.S. Dept of State · Dec 2016",
+       "الخارجية الأمريكية · ديسمبر 2016",
+       "page_05.jpg", ""],
+
+      ["Conflict Analysis & Resolution",
+       "تحليل وحل النزاعات",
+       "George Mason Univ. · Dec 2016",
+       "جامعة جورج ميسون · ديسمبر 2016",
+       "page_01.jpg", ""],
+
+      ["Academic Residency",
+       "الإقامة الأكاديمية لزمالة قادة الديمقراطية",
+       "Univ. of Virginia · Oct 2016",
+       "جامعة فرجينيا · أكتوبر 2016",
+       "page_02.jpg", ""],
+
+      ["Political Process Monitoring",
+       "مراقبة العملية السياسية",
+       "NDI · Feb 2011",
+       "المعهد الديمقراطي الوطني · فبراير 2011",
+       "page_09.jpg", ""]
+    ]
+  },
+
+  {
+    n: "04",
+    en: "Financial Governance & Business",
+    ar: "الحوكمة المالية وإدارة الأعمال",
+    list: [
+      ["Business Process Management",
+       "إدارة العمليات التجارية",
+       "Edraak · Oct 2026",
+       "إدراك · أكتوبر 2026",
+       "page_30.jpg", ""],
+
+      ["Hotel Services Development",
+       "تطوير الفنون الفندقية",
+       "Najaf Chamber · Jan 2011",
+       "غرفة تجارة النجف · يناير 2011",
+       "page_19.jpg", ""],
+
+      ["Microsoft Unlimited Potential",
+       "شهادة مايكروسوفت",
+       "Al-Qadisiyah Univ. · 2009",
+       "جامعة القادسية · 2009",
+       "page_20.jpg", ""],
+
+      ["Iraqi Businessmen Union",
+       "عضوية اتحاد رجال الأعمال العراقيين",
+       "Baghdad · May 2007",
+       "بغداد · مايو 2007",
+       "page_15.jpg", ""],
+
+      ["Certificate of Appreciation",
+       "شهادة تقدير — القوات متعددة الجنسيات",
+       "Dominican Task Force · Apr 2004",
+       "قوات الدومينيكان · أبريل 2004",
+       "page_14.jpg", ""]
+    ]
+  }
+];
+
+const container = document.getElementById("certs-container");
+const modal = document.getElementById("certModal");
+const modalImage = document.getElementById("modalImage");
+const modalTitle = document.getElementById("modalTitle");
+const closeButton = document.getElementById("modalClose");
+
+function currentLanguage() {
+  return document.documentElement.lang === "ar" ? "ar" : "en";
+}
+
+function translateModalClose() {
+  closeButton.textContent =
+    currentLanguage() === "ar" ? "إغلاق ✕" : "Close ✕";
+}
+
+function createTranslatedElement(tag, en, ar, className) {
+  const element = document.createElement(tag);
+  element.className = className || "";
+  element.dataset.en = en;
+  element.dataset.ar = ar;
+  element.textContent = currentLanguage() === "ar" ? ar : en;
+  return element;
+}
+
+function renderCertificates() {
+  container.replaceChildren();
+
+  cats.forEach(group => {
+    const article = document.createElement("article");
+    article.className = "certificate-category";
+
+    const number = document.createElement("span");
+    number.className = "card-number";
+    number.textContent = group.n;
+    article.appendChild(number);
+
+    article.appendChild(
+      createTranslatedElement("h3", group.en, group.ar)
+    );
+
+    const list = document.createElement("div");
+    list.className = "cert-list";
+
+    group.list.forEach(item => {
+      const [titleEn, titleAr, metaEn, metaAr, filename, verify] = item;
+      const imagePath = "certificates/" + filename;
+
+      const card = document.createElement("div");
+      card.className = "cert-item";
+
+      const imageButton = document.createElement("button");
+      imageButton.type = "button";
+      imageButton.className = "cert-image-button";
+      imageButton.setAttribute("aria-label", "View " + titleEn);
+
+      const image = document.createElement("img");
+      image.src = imagePath;
+      image.className = "cert-image";
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.alt = titleEn;
+      image.dataset.en = titleEn;
+      image.dataset.ar = titleAr;
+
+      image.addEventListener("error", () => {
+        image.remove();
+
+        const fallback = document.createElement("span");
+        fallback.className = "image-fallback";
+        fallback.textContent =
+          currentLanguage() === "ar"
+            ? "الصورة غير متوفرة"
+            : "Image unavailable";
+
+        imageButton.appendChild(fallback);
+        imageButton.disabled = true;
+      });
+
+      imageButton.appendChild(image);
+
+      imageButton.addEventListener("click", () => {
+        if (imageButton.disabled) return;
+
+        const ar = currentLanguage() === "ar";
+        modalTitle.textContent = ar ? titleAr : titleEn;
+        modalImage.src = imagePath;
+        modalImage.alt = ar ? titleAr : titleEn;
+
+        if (modal.showModal) {
+          modal.showModal();
+        } else {
+          window.open(imagePath, "_blank", "noopener");
+        }
+      });
+
+      card.appendChild(imageButton);
+
+      const body = document.createElement("div");
+      body.className = "cert-body";
+
+      body.appendChild(
+        createTranslatedElement("h4", titleEn, titleAr)
+      );
+
+      body.appendChild(
+        createTranslatedElement("p", metaEn, metaAr, "cert-meta")
+      );
+
+      const links = document.createElement("div");
+      links.className = "cert-links";
+
+      const viewLink = document.createElement("a");
+      viewLink.href = imagePath;
+      viewLink.target = "_blank";
+      viewLink.rel = "noopener noreferrer";
+      viewLink.dataset.en = "View Certificate ↗";
+      viewLink.dataset.ar = "عرض الشهادة ↗";
+      viewLink.textContent =
+        currentLanguage() === "ar"
+          ? "عرض الشهادة ↗"
+          : "View Certificate ↗";
+
+      links.appendChild(viewLink);
+
+      if (verify) {
+        const verifyLink = document.createElement("a");
+        verifyLink.href = verify;
+        verifyLink.target = "_blank";
+        verifyLink.rel = "noopener noreferrer";
+
+        // These links lead to the issuing platform,
+        // not necessarily to an individual verification page.
+        verifyLink.dataset.en = "Platform ↗";
+        verifyLink.dataset.ar = "المنصة ↗";
+        verifyLink.textContent =
+          currentLanguage() === "ar"
+            ? "المنصة ↗"
+            : "Platform ↗";
+
+        links.appendChild(verifyLink);
+      }
+
+      body.appendChild(links);
+      card.appendChild(body);
+      list.appendChild(card);
+    });
+
+    article.appendChild(list);
+    container.appendChild(article);
+  });
+}
+
+closeButton.addEventListener("click", () => modal.close());
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) modal.close();
+});
+
+modal.addEventListener("close", () => {
+  modalImage.removeAttribute("src");
+});
+
+// Update dynamically created content when the existing
+// website language toggle changes.
+const languageButton = document.querySelector("[data-language-toggle]");
+
+if (languageButton) {
+  languageButton.addEventListener("click", () => {
+    // Run after the existing language handler.
+    setTimeout(() => {
+      renderCertificates();
+      translateModalClose();
+    }, 0);
+  });
+}
+
+renderCertificates();
+translateModalClose();
+</script>
+
 </body>
 </html>
