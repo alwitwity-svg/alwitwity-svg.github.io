@@ -12,7 +12,14 @@
   <script src="js/main.js" defer></script>
 
   <style>
-    /* Certificate gallery */
+    /* Certificate gallery *//* Fix upside-down certificates */
+.cert-image.rotated {
+  transform: rotate(180deg);
+}
+
+.modal-image.rotated {
+  transform: rotate(180deg);
+}
     .certificate-category {
       margin-bottom: 2rem;
       min-width: 0;
@@ -262,7 +269,27 @@
 
 <script>
 "use strict";
-
+const rotatedCertificates = new Set([
+  "page_01.jpg",
+  "page_02.jpg",
+  "page_03.jpg",
+  "page_04.jpg",
+  "page_05.jpg",
+  "page_06.jpg",
+  "page_07.jpg",
+  "page_08.jpg",
+  "page_09.jpg",
+  "page_10.jpg",
+  "page_11.jpg",
+  "page_12.jpg",
+  "page_13.jpg",
+  "page_14.jpg",
+  "page_15.jpg",
+  "page_17.jpg",
+  "page_18.jpg",
+  "page_19.jpg",
+  "page_20.jpg"
+]);
 const cats = [
   {
     n: "01",
@@ -547,6 +574,9 @@ function renderCertificates() {
       const image = document.createElement("img");
       image.src = imagePath;
       image.className = "cert-image";
+      if (rotatedCertificates.has(filename)) {
+  image.classList.add("rotated");
+}
       image.loading = "lazy";
       image.decoding = "async";
       image.alt = titleEn;
@@ -575,6 +605,10 @@ function renderCertificates() {
         const ar = currentLanguage() === "ar";
         modalTitle.textContent = ar ? titleAr : titleEn;
         modalImage.src = imagePath;
+        modalImage.classList.toggle(
+  "rotated",
+  rotatedCertificates.has(filename)
+);
         modalImage.alt = ar ? titleAr : titleEn;
 
         if (modal.showModal) {
