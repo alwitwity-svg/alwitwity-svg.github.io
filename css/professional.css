@@ -29,6 +29,28 @@
   color: var(--accent);
   font-size: 14px;
   font-weight: 700;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.career-org a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.career-org a:hover,
+.career-org a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.career-dates {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .career-duties {
