@@ -1,3 +1,5 @@
+@import url('https://googleapis.com');
+
 .career-list,
 .education-list {
   display: grid;
@@ -481,18 +483,12 @@ body[data-theme='dark'] .latest-writing-button {
   .social-card img {
     width: 30px;
     height: 30px;
-   .social-card img {
-    width: 30px;
-    height: 30px;
   }
 
   .social-links-footer {
     order: 2;
   }
 }
-
-/* استدعاء خط Amiri العربي الكلاسيكي */
-@import url('https://googleapis.com');
 
 /* توحيد خط جميع العناوين إلى Times New Roman للإنجليزية و Amiri للعربية */
 h1, h2, h3, h4,
@@ -505,4 +501,3 @@ h1, h2, h3, h4,
 .latest-writing-card h3 {
   font-family: "Times New Roman", "Amiri", "Traditional Arabic", Times, serif !important;
 }
-
