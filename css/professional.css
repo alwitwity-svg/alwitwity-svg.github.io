@@ -482,6 +482,17 @@ body[data-theme='dark'] .latest-writing-button {
     width: 30px;
     height: 30px;
   }
+  /* توحيد خط جميع العناوين إلى Times New Roman */
+h1, h2, h3, h4,
+.brand,
+.footer-brand,
+.career-card h3,
+.education-card h3,
+.certificate-category h3,
+.article-heading h1,
+.latest-writing-card h3 {
+  font-family: "Times New Roman", Times, serif !important;
+}
 
   .social-links-footer {
     order: 2;
