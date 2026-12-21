@@ -481,8 +481,17 @@ body[data-theme='dark'] .latest-writing-button {
   .social-card img {
     width: 30px;
     height: 30px;
+   .social-card img {
+    width: 30px;
+    height: 30px;
   }
-  /* توحيد خط جميع العناوين إلى Times New Roman */
+
+  .social-links-footer {
+    order: 2;
+  }
+}
+
+/* توحيد خط جميع العناوين إلى Times New Roman على جميع الشاشات */
 h1, h2, h3, h4,
 .brand,
 .footer-brand,
@@ -492,9 +501,4 @@ h1, h2, h3, h4,
 .article-heading h1,
 .latest-writing-card h3 {
   font-family: "Times New Roman", Times, serif !important;
-}
-
-  .social-links-footer {
-    order: 2;
-  }
 }
