@@ -3,12 +3,48 @@ media:
   output: /assets/images
 
 content:
-  - name: blog
-    label: المقالات (Blog Posts)
+  - name: pages
+    label: صفحات الموقع الرئيسية (Pages)
     type: collection
-    path: content/blog
+    path: ""
+    extension: html
+    format: raw
+    exclude:
+      - google*.html
+    fields:
+      - name: body
+        label: كود الصفحة (HTML)
+        type: code
+        options:
+          language: html
+
+  - name: articles
+    label: المقالات المنشورة (Articles)
+    type: collection
+    path: articles
+    extension: html
+    format: raw
+    fields:
+      - name: body
+        label: محتوى المقال (HTML)
+        type: code
+        options:
+          language: html
+
+  - name: new_posts
+    label: كتابة مقال جديد بصرياً (محرر ووردبريس)
+    type: collection
+    path: content/posts
     format: json
     fields:
+      - name: category_ar
+        label: التصنيف (بالعربية)
+        type: string
+        default: "العراق · تحليل سياسي"
+      - name: category_en
+        label: Category (English)
+        type: string
+        default: "GOVERNANCE · IRAQ"
       - name: title_ar
         label: عنوان المقال (بالعربية)
         type: string
@@ -27,45 +63,21 @@ content:
       - name: summary_ar
         label: ملخص قصير (بالعربية)
         type: text
+        required: true
       - name: summary_en
         label: Short Summary (English)
         type: text
+        required: true
       - name: body_ar
         label: نص المقال الكامل (بالعربية)
         type: rich-text
+        required: true
       - name: body_en
         label: Full Article Content (English)
         type: rich-text
+        required: true
 
-  - name: projects
-    label: المشاريع والمبادرات (Projects)
-    type: collection
-    path: content/projects
-    format: json
-    fields:
-      - name: title_ar
-        label: اسم المشروع / المبادرة (بالعربية)
-        type: string
-        required: true
-      - name: title_en
-        label: Project Name (English)
-        type: string
-        required: true
-      - name: role_ar
-        label: الدور الوظيفي (بالعربية)
-        type: string
-      - name: role_en
-        label: Role (English)
-        type: string
-      - name: period
-        label: الفترة الزمنية
-        type: string
-      - name: link
-        label: رابط المشروع أو الصفحة
-        type: string
-      - name: description_ar
-        label: وصف المشروع (بالعربية)
-        type: text
-      - name: description_en
-        label: Project Description (English)
-        type: text
+  - name: certificates_media
+    label: صور الشهادات (Certificates Folder)
+    type: file
+    path: certificates
