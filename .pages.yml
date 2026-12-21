@@ -1,0 +1,71 @@
+media:
+  input: assets/images
+  output: /assets/images
+
+content:
+  - name: blog
+    label: المقالات (Blog Posts)
+    type: collection
+    path: content/blog
+    format: json
+    fields:
+      - name: title_ar
+        label: عنوان المقال (بالعربية)
+        type: string
+        required: true
+      - name: title_en
+        label: Article Title (English)
+        type: string
+        required: true
+      - name: date
+        label: تاريخ النشر
+        type: date
+        required: true
+      - name: cover
+        label: صورة المقال
+        type: image
+      - name: summary_ar
+        label: ملخص قصير (بالعربية)
+        type: text
+      - name: summary_en
+        label: Short Summary (English)
+        type: text
+      - name: body_ar
+        label: نص المقال الكامل (بالعربية)
+        type: rich-text
+      - name: body_en
+        label: Full Article Content (English)
+        type: rich-text
+
+  - name: projects
+    label: المشاريع والمبادرات (Projects)
+    type: collection
+    path: content/projects
+    format: json
+    fields:
+      - name: title_ar
+        label: اسم المشروع / المبادرة (بالعربية)
+        type: string
+        required: true
+      - name: title_en
+        label: Project Name (English)
+        type: string
+        required: true
+      - name: role_ar
+        label: الدور الوظيفي (بالعربية)
+        type: string
+      - name: role_en
+        label: Role (English)
+        type: string
+      - name: period
+        label: الفترة الزمنية
+        type: string
+      - name: link
+        label: رابط المشروع أو الصفحة
+        type: string
+      - name: description_ar
+        label: وصف المشروع (بالعربية)
+        type: text
+      - name: description_en
+        label: Project Description (English)
+        type: text
