@@ -10,24 +10,24 @@
   <script src="js/main.js" defer></script>
   <style>
     .filter-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 2rem; }
-    .filter-btn { padding: 0.5rem 1.1rem; border-radius: 999px; border: 1px solid rgba(180,145,75,0.4); background: transparent; color: inherit; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: all 0.2s ease; }
+    .filter-btn { padding: 0.5rem 1.1rem; border-radius: 999px; border: 1px solid rgba(180,145,75,0.45); background: transparent; color: inherit; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: all 0.2s; }
     .filter-btn.active, .filter-btn:hover { background: #14213d; color: #f5d076; border-color: #14213d; }
-    .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.75rem; }
-    .cert-card { background: var(--surface, #ffffff); border: 1px solid rgba(180,145,75,0.28); border-radius: 16px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; box-shadow: 0 4px 16px rgba(0,0,0,0.04); transition: transform 0.25s ease, box-shadow 0.25s ease; }
-    .cert-card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(0,0,0,0.12); border-color: #c59b27; }
-    .cert-img-box { position: relative; width: 100%; height: 215px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 12px; border-bottom: 1px solid rgba(0,0,0,0.06); }
-    .cert-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
-    .cert-img-box img.rotate-90 { transform: rotate(90deg); max-width: 190px; max-height: 260px; }
-    .cert-badge { position: absolute; top: 10px; right: 10px; background: rgba(20, 33, 61, 0.9); color: #f5d076; font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px; }
-    .cert-body { padding: 1.2rem 1.25rem; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 0.75rem; }
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.5rem; }
+    .cert-card { background: var(--surface, #fff); border: 1px solid rgba(180,145,75,0.3); border-radius: 14px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: transform 0.2s, border-color 0.2s; }
+    .cert-card:hover { transform: translateY(-5px); border-color: #c59b27; box-shadow: 0 12px 24px rgba(0,0,0,0.1); }
+    .cert-img-box { position: relative; width: 100%; height: 210px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 10px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .cert-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; }
+    .cert-img-box img.rotate-90 { transform: rotate(90deg); max-width: 185px; max-height: 250px; }
+    .cert-badge { position: absolute; top: 10px; right: 10px; background: #14213d; color: #f5d076; font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px; z-index: 2; }
+    .cert-body { padding: 1.1rem; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 0.6rem; }
     .cert-issuer { font-size: 0.8rem; font-weight: 700; color: #9a741c; margin: 0; }
-    .cert-title { font-size: 1.05rem; font-weight: 700; line-height: 1.4; margin: 0.25rem 0 0; }
-    .cert-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 0.75rem; border-top: 1px solid rgba(0,0,0,0.07); font-size: 0.82rem; }
-    .lightbox { display: none; position: fixed; inset: 0; background: rgba(10,15,28,0.93); z-index: 9999; align-items: center; justify-content: center; padding: 1.5rem; }
+    .cert-title { font-size: 1rem; font-weight: 700; line-height: 1.4; margin: 0.2rem 0 0; }
+    .cert-footer { display: flex; justify-content: space-between; padding-top: 0.6rem; border-top: 1px solid rgba(0,0,0,0.07); font-size: 0.8rem; opacity: 0.85; }
+    .lightbox { display: none; position: fixed; inset: 0; background: rgba(10,15,28,0.93); z-index: 9999; align-items: center; justify-content: center; padding: 1rem; }
     .lightbox.open { display: flex; }
-    .lightbox img { max-width: 88vw; max-height: 85vh; border-radius: 10px; background: #fff; object-fit: contain; }
+    .lightbox img { max-width: 88vw; max-height: 85vh; border-radius: 8px; background: #fff; object-fit: contain; }
     .lightbox img.rotate-90 { transform: rotate(90deg); max-width: 78vh; max-height: 85vw; }
-    .lightbox button { position: fixed; top: 1.25rem; right: 1.5rem; font-size: 2rem; color: #fff; background: rgba(255,255,255,0.15); width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer; }
+    .lightbox button { position: fixed; top: 1rem; right: 1.5rem; font-size: 2rem; color: #fff; background: none; border: none; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -50,40 +50,61 @@
   </header>
 
   <main id="main" class="page-width section-block">
-    <p class="eyebrow" data-en="VERIFIED CREDENTIALS" data-ar="الاعتمادات والشهادات الموثقة">VERIFIED CREDENTIALS</p>
-    <h1 data-en="Certificates & International Fellowships" data-ar="الشهادات والزمالات الدولية">Certificates & International Fellowships</h1>
-    <p class="lead" data-en="Click any card to view the full verified certificate." data-ar="اضغط على أي بطاقة لعرض الشهادة المعتمدة بالحجم الكامل.">Click any card to view the full verified certificate.</p>
-
-    <div class="filter-bar" id="filterBar">
-      <button class="filter-btn active" data-filter="all" data-en="All Certificates" data-ar="جميع الشهادات">All Certificates</button>
-      <button class="filter-btn" data-filter="ai" data-en="AI & Digital Skills" data-ar="الذكاء الاصطناعي والرقمنة">AI & Digital Skills</button>
-      <button class="filter-btn" data-filter="mgmt" data-en="Management & Leadership" data-ar="الإدارة والقيادة">Management & Leadership</button>
-      <button class="filter-btn" data-filter="gov" data-en="Diplomacy & Governance" data-ar="الدبلوماسية والحوكمة">Diplomacy & Governance</button>
+    <h1 data-en="Certificates & Fellowships" data-ar="الشهادات والزمالات الدولية">Certificates & Fellowships</h1>
+    <p data-en="Click any card to view the full verified certificate." data-ar="اضغط على أي بطاقة لعرض الشهادة المعتمدة بالحجم الكامل.">Click any card to view the full verified certificate.</p>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="renderCards('all', this)">All (20)</button>
+      <button class="filter-btn" onclick="renderCards('ai', this)">AI & Digital Skills</button>
+      <button class="filter-btn" onclick="renderCards('mgmt', this)">Management & Leadership</button>
+      <button class="filter-btn" onclick="renderCards('gov', this)">Diplomacy & Governance</button>
     </div>
-
     <div id="gallery" class="cert-grid"></div>
   </main>
 
   <div id="modal" class="lightbox" onclick="this.classList.remove('open')">
-    <button type="button" aria-label="Close">✕</button>
-    <img id="modalImg" src="" alt="Certificate Preview">
+    <button type="button">✕</button>
+    <img id="modalImg" src="" alt="Preview">
   </div>
 
   <script>
-    const certsData = [
-      { page: 30, cat: 'gov', tagEn: 'Diplomacy', tagAr: 'دبلوماسية', issuerEn: 'Alison (CPD Certified)', issuerAr: 'منصة Alison البريطانية', titleEn: 'International Relations', titleAr: 'العلاقات الدولية', date: 'Oct 2026', rot: false },
-      { page: 31, cat: 'mgmt', tagEn: 'Management', tagAr: 'إدارة', issuerEn: 'Edraak', issuerAr: 'منصة إدراك', titleEn: 'Business Process Management (BPM)', titleAr: 'إدارة عمليات الأعمال (BPM)', date: 'Oct 2026', rot: false },
-      { page: 32, cat: 'ai', tagEn: 'AI & Tech', tagAr: 'ذكاء اصطناعي', issuerEn: 'Saïd Business School, Oxford', issuerAr: 'كلية سعيد للأعمال - جامعة أكسفورد', titleEn: 'AI Essentials', titleAr: 'أساسيات الذكاء الاصطناعي', date: 'Nov 2026', rot: false },
-      { page: 34, cat: 'gov', tagEn: 'Diplomacy', tagAr: 'دبلوماسية', issuerEn: 'University of London & SOAS', issuerAr: 'جامعة لندن (SOAS)', titleEn: 'Global Diplomacy: The United Nations in the World', titleAr: 'الدبلوماسية العالمية: الأمم المتحدة في العالم', date: 'Nov 2026', rot: false },
-      { page: 35, cat: 'ai', tagEn: 'AI & Tech', tagAr: 'ذكاء اصطناعي', issuerEn: 'Google', issuerAr: 'شركة Google', titleEn: 'Uncover Your Transferable Skills with AI', titleAr: 'اكتشاف المهارات القابلة للنقل باستخدام الذكاء الاصطناعي', date: 'Oct 2026', rot: false },
-      { page: 36, cat: 'ai', tagEn: 'Digital Skills', tagAr: 'مهارات رقمية', issuerEn: 'Edraak', issuerAr: 'منصة إدراك', titleEn: 'Information Design Basics', titleAr: 'أساسيات تصميم المعلومات', date: 'Sep 2026', rot: false },
-      { page: 39, cat: 'ai', tagEn: 'AI & Tech', tagAr: 'ذكاء اصطناعي', issuerEn: 'Edraak & Crescent Petroleum', issuerAr: 'منصة إدراك والهلال للبترول', titleEn: 'Beyond Artificial Intelligence: Models & Costs', titleAr: 'ما وراء الذكاء الاصطناعي: النماذج والتكاليف', date: 'Oct 2026', rot: false },
-      { page: 40, cat: 'ai', tagEn: 'AI & Tech', tagAr: 'ذكاء اصطناعي', issuerEn: 'Edraak & Crescent Petroleum', issuerAr: 'منصة إدراك والهلال للبترول', titleEn: 'Prompt Engineering, Ethics, and Bias in AI', titleAr: 'هندسة الأوامر والأخلاقيات والتحيز في الذكاء الاصطناعي', date: 'Oct 2026', rot: false },
-      { page: 41, cat: 'mgmt', tagEn: 'Leadership', tagAr: 'قيادة', issuerEn: 'Professional Training', issuerAr: 'تدريب مهني معتمد', titleEn: 'Change Management & Team Building', titleAr: 'إدارة التغيير وبناء فرق العمل', date: '2026', rot: true },
-      { page: 42, cat: 'ai', tagEn: 'Programming', tagAr: 'برمجة', issuerEn: 'University of Michigan', issuerAr: 'جامعة ميشيغان', titleEn: 'Programming for Everybody (Python)', titleAr: 'البرمجة للجميع (بايثون)', date: 'Dec 2026', rot: true },
-      { page: 43, cat: 'gov', tagEn: 'Language', tagAr: 'لغات', issuerEn: 'English Proficiency Assessment', issuerAr: 'اختبار الكفاءة اللغوية', titleEn: 'English Proficiency Test (Score: 94%)', titleAr: 'اختبار إتقان اللغة الإنجليزية (94%)', date: 'Sep 2022', rot: true },
-      { page: 44, cat: 'gov', tagEn: 'Governance', tagAr: 'حوكمة', issuerEn: 'The Open University (OpenLearn)', issuerAr: 'الجامعة المفتوحة البريطانية', titleEn: 'What is Politics?', titleAr: 'مدخل إلى العلوم السياسية', date: 'Sep 2026', rot: true },
-      { page: 46, cat: 'ai', tagEn: 'AI & Tech', tagAr: 'ذكاء اصطناعي', issuerEn: 'Edraak & Crescent Petroleum', issuerAr: 'منصة إدراك', titleEn: 'Prompt Engineering & Responsible AI (AR)', titleAr: 'هندسة الأوامر والذكاء الاصطناعي المسؤول', date: 'Oct 2026', rot: true },
-      { page: 49, cat: 'ai', tagEn: 'AI & Career', tagAr: 'ذكاء اصطناعي', issuerEn: 'Edraak & Crescent Petroleum', issuerAr: 'منصة إدراك', titleEn: 'AI for Employability Specialization', titleAr: 'تخصص الذكاء الاصطناعي من أجل التوظيف', date: 'Aug 2026', rot: true },
-      { page: 50, cat: 'mgmt', tagEn: 'Management', tagAr: 'إدارة', issuerEn: 'Edraak', issuerAr: 'منصة إدراك', titleEn: 'Business Process Management (AR)', titleAr: 'إدارة عمليات الأعمال (النسخة العربية)', date: 'Oct 2026', rot: true },
-      { page: 51, cat: 'ai', tagEn: 'Digital Skills', tagAr: 'مهارات رقمية', issuerEn: 'Edraak', issuerAr: 'منصة إدراك', titleEn: 'Infographics & Visual Data Design', titleAr: 'تصميم المعلومات المصورة والبيانات البصرية', date: 'Sep 2026', rot: true },
+    const certs = [
+      { p: 30, c: 'gov', tag: 'Diplomacy', org: 'Alison (CPD Certified)', t: 'International Relations', d: 'Oct 2026', r: 0 },
+      { p: 31, c: 'mgmt', tag: 'Management', org: 'Edraak', t: 'Business Process Management (BPM)', d: 'Oct 2026', r: 0 },
+      { p: 32, c: 'ai', tag: 'AI & Tech', org: 'Saïd Business School, Oxford', t: 'AI Essentials', d: 'Nov 2026', r: 0 },
+      { p: 34, c: 'gov', tag: 'Diplomacy', org: 'University of London & SOAS', t: 'Global Diplomacy: The United Nations in the World', d: 'Nov 2026', r: 0 },
+      { p: 35, c: 'ai', tag: 'AI & Tech', org: 'Google', t: 'Uncover Your Transferable Skills with AI', d: 'Oct 2026', r: 0 },
+      { p: 36, c: 'ai', tag: 'Digital Skills', org: 'Edraak', t: 'Information Design Basics', d: 'Sep 2026', r: 0 },
+      { p: 39, c: 'ai', tag: 'AI & Tech', org: 'Edraak & Crescent Petroleum', t: 'Beyond AI: Models, Costs & Challenges', d: 'Oct 2026', r: 0 },
+      { p: 40, c: 'ai', tag: 'AI & Tech', org: 'Edraak & Crescent Petroleum', t: 'Prompt Engineering, Ethics & Bias in AI', d: 'Oct 2026', r: 0 },
+      { p: 41, c: 'mgmt', tag: 'Leadership', org: 'Edraak', t: 'Leading the Change (Change Management)', d: 'Sep 2026', r: 1 },
+      { p: 42, c: 'ai', tag: 'Programming', org: 'University of Michigan', t: 'Programming for Everybody (Python)', d: 'Dec 2026', r: 0 },
+      { p: 43, c: 'gov', tag: 'Language', org: 'Proficiency Assessment', t: 'English Proficiency Test (Score: 94%)', d: 'Sep 2022', r: 0 },
+      { p: 44, c: 'gov', tag: 'Governance', org: 'The Open University (OpenLearn)', t: 'What is Politics?', d: 'Sep 2026', r: 0 },
+      { p: 46, c: 'ai', tag: 'AI & Tech', org: 'Edraak & Crescent Petroleum', t: 'هندسة الأوامر والذكاء الاصطناعي المسؤول', d: 'Oct 2026', r: 0 },
+      { p: 49, c: 'ai', tag: 'AI & Career', org: 'Edraak & Crescent Petroleum', t: 'تخصص الذكاء الاصطناعي من أجل التوظيف', d: 'Aug 2026', r: 0 },
+      { p: 50, c: 'mgmt', tag: 'Management', org: 'Edraak', t: 'إدارة عمليات الأعمال (BPM)', d: 'Oct 2026', r: 0 },
+      { p: 51, c: 'ai', tag: 'Digital Skills', org: 'Edraak', t: 'أساسيات تصميم المعلومات المصورة', d: 'Sep 2026', r: 0 },
+      { p: 52, c: 'ai', tag: 'AI & Tech', org: 'Edraak & Crescent Petroleum', t: 'مدخل إلى الذكاء الاصطناعي التوليدي', d: 'Sep 2026', r: 0 },
+      { p: 53, c: 'ai', tag: 'AI & Tech', org: 'Edraak & Crescent Petroleum', t: 'الذكاء الاصطناعي في بيئة العمل', d: 'Oct 2026', r: 0 },
+      { p: 54, c: 'mgmt', tag: 'Leadership', org: 'Edraak', t: 'قيادة التغيير (إدارة التغيير المؤسسي)', d: 'Sep 2026', r: 0 },
+      { p: 55, c: 'gov', tag: 'Academic', org: 'University of Al-Qadisiyah', t: 'شهادة تقديرية - الندوة العلمية التنموية', d: 'Feb 2018', r: 0 }
+    ];
+    const grid = document.getElementById('gallery');
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    function renderCards(f, btn) {
+      if (btn) { document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+      grid.innerHTML = '';
+      (f === 'all' ? certs : certs.filter(x => x.c === f)).forEach(x => {
+        const src = `certificates/page_${x.p}.jpg`;
+        const el = document.createElement('article');
+        el.className = 'cert-card';
+        el.innerHTML = `<div class="cert-img-box"><span class="cert-badge">${x.tag}</span><img src="${src}" class="${x.r ? 'rotate-90' : ''}" loading="lazy"></div><div class="cert-body"><div><p class="cert-issuer">${x.org}</p><h3 class="cert-title">${x.t}</h3></div><div class="cert-footer"><span>${x.d}</span><span>🔍 View</span></div></div>`;
+        el.onclick = () => { modalImg.src = src; modalImg.className = x.r ? 'rotate-90' : ''; modal.classList.add('open'); };
+        grid.appendChild(el);
+      });
+    }
+    renderCards('all');
+  </script>
+</body>
+</html>
