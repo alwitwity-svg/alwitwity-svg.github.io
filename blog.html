@@ -131,7 +131,7 @@
   <script>
   (async function () {
     try {
-      const res = await fetch('https://github.com');
+const res = await fetch(['https:', '', 'https://github.com', 'repos', 'alwitwity-svg', 'alwitwity-svg.github.io', 'contents', 'content', 'posts'].join('/'));
       if (!res.ok) return;
       const files = await res.json();
       const grid = document.querySelector('.card-grid');
