@@ -1,6 +1,12 @@
 media:
-  input: assets/images
-  output: /assets/images
+  - name: site_images
+    label: صور الموقع (Assets)
+    input: assets/images
+    output: /assets/images
+  - name: certificates_images
+    label: صور الشهادات (Certificates)
+    input: certificates
+    output: /certificates
 
 content:
   - name: pages
@@ -31,8 +37,8 @@ content:
         options:
           language: html
 
-  - name: new_posts
-    label: كتابة مقال جديد بصرياً (محرر ووردبريس)
+  - name: blog
+    label: كتابة مقال جديد (محرر بصري)
     type: collection
     path: content/posts
     format: json
@@ -77,7 +83,35 @@ content:
         type: rich-text
         required: true
 
-  - name: certificates_media
-    label: صور الشهادات (Certificates Folder)
-    type: file
-    path: certificates
+  - name: projects
+    label: المشاريع والمبادرات (Projects)
+    type: collection
+    path: content/projects
+    format: json
+    fields:
+      - name: title_ar
+        label: اسم المشروع / المبادرة (بالعربية)
+        type: string
+        required: true
+      - name: title_en
+        label: Project Name (English)
+        type: string
+        required: true
+      - name: role_ar
+        label: الدور الوظيفي (بالعربية)
+        type: string
+      - name: role_en
+        label: Role (English)
+        type: string
+      - name: period
+        label: الفترة الزمنية
+        type: string
+      - name: link
+        label: رابط المشروع
+        type: string
+      - name: description_ar
+        label: وصف المشروع (بالعربية)
+        type: text
+      - name: description_en
+        label: Project Description (English)
+        type: text
