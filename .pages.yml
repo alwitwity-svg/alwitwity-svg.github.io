@@ -9,17 +9,98 @@ media:
     output: /certificates
 
 content:
-  - name: pages
-    label: صفحات الموقع الرئيسية (Pages)
-    type: collection
-    path: ""
-    extension: html
+  - name: home_page
+    label: الصفحة الرئيسية (index.html)
+    type: file
+    path: index.html
     format: raw
-    exclude:
-      - google*.html
     fields:
       - name: body
-        label: كود الصفحة (HTML)
+        label: كود الصفحة الرئيسية
+        type: code
+        options:
+          language: html
+
+  - name: about_page
+    label: صفحة نبذة عني (about.html)
+    type: file
+    path: about.html
+    format: raw
+    fields:
+      - name: body
+        label: كود صفحة نبذة عني
+        type: code
+        options:
+          language: html
+
+  - name: experience_page
+    label: صفحة الخبرة (experience.html)
+    type: file
+    path: experience.html
+    format: raw
+    fields:
+      - name: body
+        label: كود صفحة الخبرة
+        type: code
+        options:
+          language: html
+
+  - name: certificates_page
+    label: صفحة الشهادات (certificates.html)
+    type: file
+    path: certificates.html
+    format: raw
+    fields:
+      - name: body
+        label: كود صفحة الشهادات
+        type: code
+        options:
+          language: html
+
+  - name: education_page
+    label: صفحة التعليم (education.html)
+    type: file
+    path: education.html
+    format: raw
+    fields:
+      - name: body
+        label: كود صفحة التعليم
+        type: code
+        options:
+          language: html
+
+  - name: projects_page
+    label: صفحة المشاريع (projects.html)
+    type: file
+    path: projects.html
+    format: raw
+    fields:
+      - name: body
+        label: كود صفحة المشاريع
+        type: code
+        options:
+          language: html
+
+  - name: blog_page
+    label: صفحة المقالات الرئيسية (blog.html)
+    type: file
+    path: blog.html
+    format: raw
+    fields:
+      - name: body
+        label: كود صفحة المقالات
+        type: code
+        options:
+          language: html
+
+  - name: contact_page
+    label: صفحة التواصل (contact.html)
+    type: file
+    path: contact.html
+    format: raw
+    fields:
+      - name: body
+        label: كود صفحة التواصل
         type: code
         options:
           language: html
@@ -82,36 +163,3 @@ content:
         label: Full Article Content (English)
         type: rich-text
         required: true
-
-  - name: projects
-    label: المشاريع والمبادرات (Projects)
-    type: collection
-    path: content/projects
-    format: json
-    fields:
-      - name: title_ar
-        label: اسم المشروع / المبادرة (بالعربية)
-        type: string
-        required: true
-      - name: title_en
-        label: Project Name (English)
-        type: string
-        required: true
-      - name: role_ar
-        label: الدور الوظيفي (بالعربية)
-        type: string
-      - name: role_en
-        label: Role (English)
-        type: string
-      - name: period
-        label: الفترة الزمنية
-        type: string
-      - name: link
-        label: رابط المشروع
-        type: string
-      - name: description_ar
-        label: وصف المشروع (بالعربية)
-        type: text
-      - name: description_en
-        label: Project Description (English)
-        type: text
