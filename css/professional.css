@@ -491,7 +491,10 @@ body[data-theme='dark'] .latest-writing-button {
   }
 }
 
-/* توحيد خط جميع العناوين إلى Times New Roman على جميع الشاشات */
+/* استدعاء خط Amiri العربي الكلاسيكي */
+@import url('https://googleapis.com');
+
+/* توحيد خط جميع العناوين إلى Times New Roman للإنجليزية و Amiri للعربية */
 h1, h2, h3, h4,
 .brand,
 .footer-brand,
@@ -500,5 +503,6 @@ h1, h2, h3, h4,
 .certificate-category h3,
 .article-heading h1,
 .latest-writing-card h3 {
-  font-family: "Times New Roman", Times, serif !important;
+  font-family: "Times New Roman", "Amiri", "Traditional Arabic", Times, serif !important;
 }
+
