@@ -491,18 +491,7 @@ body[data-theme='dark'] .latest-writing-button {
 }
 
 /* توحيد خط جميع العناوين إلى Times New Roman للإنجليزية و Amiri للعربية */
-h1, h2, h3, h4,
-.brand,
-.footer-brand,
-.career-card h3,
-.education-card h3,
-.certificate-category h3,
-.article-heading h1,
-.latest-writing-card h3 {
-  font-family: "Times New Roman", "Amiri", "Traditional Arabic", Times, serif !important;
-}
-
-/* توحيد خط جميع العناوين إلى Times New Roman للإنجليزية و Traditional Arabic للعربية */
+/* توحيد خط جميع العناوين وتقليل أحجامها بشكل متناسق */
 html body h1,
 html body h2,
 html body h3,
@@ -510,4 +499,23 @@ html body h4,
 html body .brand,
 html body .footer-brand {
   font-family: "Times New Roman", "Traditional Arabic", "Amiri", Times, serif !important;
+  line-height: 1.25 !important;
+}
+
+/* تصغير أحجام العناوين الرئيسية والفرعية */
+html body h1,
+html body .article-heading h1 {
+  font-size: clamp(28px, 4vw, 44px) !important;
+}
+
+html body h2 {
+  font-size: clamp(22px, 3vw, 30px) !important;
+}
+
+html body h3,
+html body .career-card h3,
+html body .education-card h3,
+html body .certificate-category h3,
+html body .latest-writing-card h3 {
+  font-size: clamp(18px, 2.2vw, 22px) !important;
 }
