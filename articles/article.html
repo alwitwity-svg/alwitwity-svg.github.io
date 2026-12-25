@@ -393,11 +393,10 @@
 
     try {
 
-      const response = await fetch(
-        "content/posts/" +
-        encodeURIComponent(filename)
-      );
-
+  const response = await fetch(
+  "../content/posts/" +
+  encodeURIComponent(filename)
+);
       if (!response.ok) {
         throw new Error("Article not found");
       }
