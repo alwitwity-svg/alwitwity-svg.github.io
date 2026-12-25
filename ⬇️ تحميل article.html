@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f7f4"><meta name="description" content="Articles by Ahmed Jawad Witwit."><title>Article — Ahmed Jawad Witwit</title>
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/professional.css"><script src="js/main.js" defer></script>
+<style>
+.post-status{padding:1rem;border-inline-start:3px solid #166b5a;background:rgba(20,100,80,.06);margin:1.5rem 0}
+.article-content{max-width:780px;margin:2rem auto 4rem;line-height:1.95;font-size:1.08rem;overflow-wrap:anywhere}
+.article-content p{margin:0 0 1.25em}.article-content img{display:block;max-width:100%;height:auto;margin:1.5rem auto;border-radius:12px}
+.article-content figure{margin:2rem 0;text-align:center}.article-content figcaption{font-size:.88rem;opacity:.75}
+.article-content blockquote{border-inline-start:3px solid #166b5a;padding-inline-start:1rem;margin:1.5rem 0}
+.article-content table{display:block;overflow-x:auto;max-width:100%}.article-cover{width:100%;max-height:550px;object-fit:contain;border-radius:12px}
+.article-meta{opacity:.75}.article-back{display:inline-block;margin:2rem 0}.article-head{max-width:850px;margin:2rem auto}.article-head h1{line-height:1.35}
+</style></head><body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-ar="تجاوز إلى المحتوى">Skip to content</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">AW</span><span>Ahmed Jawad Witwit</span></a>
+<button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" data-menu-toggle><span class="sr-only" data-en="Toggle navigation" data-ar="فتح أو إغلاق القائمة">Toggle navigation</span><span aria-hidden="true">☰</span></button>
+<nav id="primary-nav" class="primary-nav" aria-label="Main navigation"><a href="index.html"  data-en="Home" data-ar="الرئيسية">Home</a>
+<a href="about.html"  data-en="About" data-ar="نبذة عني">About</a>
+<a href="experience.html"  data-en="Experience" data-ar="الخبرة">Experience</a>
+<a href="certificates.html"  data-en="Certificates" data-ar="الشهادات">Certificates</a>
+<a href="education.html"  data-en="Education" data-ar="التعليم">Education</a>
+<a href="projects.html"  data-en="Projects" data-ar="المشاريع">Projects</a>
+<a href="blog.html" class="active" aria-current="page" data-en="Writing" data-ar="مقالات">Writing</a>
+<a href="contact.html"  data-en="Contact" data-ar="تواصل">Contact</a></nav>
+<div class="header-actions"><button class="icon-button" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode"><span aria-hidden="true" data-theme-icon>◐</span><span class="sr-only" data-en="Theme" data-ar="المظهر">Theme</span></button><button class="language-toggle" type="button" data-language-toggle aria-label="Switch to Arabic">عربي</button></div></header>
+<main id="main"><section class="page-width section-block"><div class="article-head"><p class="eyebrow" data-en="WRITING / ARTICLE" data-ar="مقالات / مقال">WRITING / ARTICLE</p><h1 id="article-title" aria-live="polite">Article</h1><p class="article-meta"><span id="article-author" data-en="By Ahmed Jawad Witwit" data-ar="بقلم: أحمد جواد وتوت">By Ahmed Jawad Witwit</span> <span id="article-date"></span></p></div><div id="article-message" class="post-status" role="status" data-en="Loading article…" data-ar="جارٍ تحميل المقال…">Loading article…</div><div id="article-content" class="article-content" hidden></div><div class="article-content"><a class="text-link article-back" href="blog.html" data-en="← Back to articles" data-ar="→ العودة إلى المقالات">← Back to articles</a></div></section></main>
+<footer class="site-footer"><div class="page-width footer-inner"><a class="footer-brand" href="index.html">Ahmed Jawad Witwit</a><p data-en="Humanitarian action · Human rights · Governance · Project management" data-ar="العمل الإنساني · حقوق الإنسان · الحوكمة · إدارة المشاريع">Humanitarian action · Human rights · Governance · Project management</p><span>© <span data-year></span> Ahmed Jawad Witwit</span><nav class="social-links-footer" aria-label="Social profiles">
+<a href="https://github.com/alwitwity-svg" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/assets/images/social/github.svg" alt=""></a><a href="https://www.linkedin.com/in/ahmed-witwit-8579611a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="/assets/images/social/linkedin.svg" alt=""></a><a href="https://www.facebook.com/alwitwity/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="/assets/images/social/facebook.svg" alt=""></a><a href="https://www.instagram.com/alwitwity/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/assets/images/social/instagram.svg" alt=""></a><a href="https://gmu.academia.edu/AhmedWitwit" target="_blank" rel="noopener noreferrer" aria-label="Academia"><img src="/assets/images/social/academia.svg" alt=""></a>
+</nav></div></footer>
+<script>
+(() => {
+  'use strict';
+  const title = document.getElementById('article-title');
+  const content = document.getElementById('article-content');
+  const status = document.getElementById('article-message');
+  const date = document.getElementById('article-date');
+  let currentPost = null;
+  const isArabic = () => document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl';
+  const value = (p,k) => String((isArabic() ? p[k+'_ar'] || p[k+'_en'] : p[k+'_en'] || p[k+'_ar']) || '');
+  function addParagraphs(target, text) {
+    // Text-only rendering prevents CMS content from injecting scripts or arbitrary HTML.
+    const blocks = String(text || '').split(/\n\s*\n/);
+    for (const block of blocks) {
+      if (!block.trim()) continue;
+      const p = document.createElement('p');
+      const lines = block.split('\n');
+      lines.forEach((line,i) => { if(i) p.append(document.createElement('br')); p.append(document.createTextNode(line)); });
+      target.append(p);
+    }
+  }
+  function safeImage(path) {
+    if (typeof path !== 'string' || !path.trim()) return null;
+    try {
+      const u = new URL(path, location.href);
+      if (!['https:','http:'].includes(u.protocol)) return null;
+      return u.href;
+    } catch { return null; }
+  }
+  function render() {
+    if (!currentPost) return;
+    const p = currentPost;
+    const name = value(p,'title') || (isArabic()?'مقال بدون عنوان':'Untitled article');
+    title.textContent = name;
+    document.title = name + ' — Ahmed Jawad Witwit';
+    date.textContent = p.date ? ' · ' + String(p.date) : '';
+    content.replaceChildren();
+    const cover = safeImage(p.cover);
+    if (cover) {
+      const img = document.createElement('img'); img.className='article-cover'; img.src=cover; img.alt=name; img.loading='lazy'; content.append(img);
+    }
+    addParagraphs(content,value(p,'body'));
+    content.hidden=false; status.hidden=true;
+  }
+  function showError() {
+    status.hidden=false;
+    status.textContent=isArabic()?'تعذر تحميل المقال. تحقق من الرابط ووجود ملف المقال في content/posts.':'Unable to load this article. Check the link and the file in content/posts.';
+  }
+  async function load() {
+    const filename = new URLSearchParams(location.search).get('post');
+    if (!filename || !/^[a-zA-Z0-9_.-]+\.json$/.test(filename) || filename.includes('..')) { showError(); return; }
+    try {
+      const response=await fetch('content/posts/'+encodeURIComponent(filename));
+      if (!response.ok) throw new Error('Article not found');
+      currentPost=await response.json();
+      if (!currentPost || typeof currentPost !== 'object' || Array.isArray(currentPost)) throw new Error('Invalid article');
+      render();
+    } catch(e) { console.warn(e); showError(); }
+  }
+  // main.js changes document language; observe it to update loaded content.
+  new MutationObserver(() => { if(currentPost) render(); else if(!status.hidden) showError(); }).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});
+  load();
+})();
+</script></body></html>
