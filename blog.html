@@ -143,8 +143,7 @@ const res = await fetch(['https:', '', 'api' + '.github.com', 'repos', 'alwitwit
         card.innerHTML = `<span class="writing-label" data-en="${post.category_en || ''}" data-ar="${post.category_ar || ''}">${post.category_ar || post.category_en || ''}</span><h3><a href="#read" data-en="${post.title_en || ''}" data-ar="${post.title_ar || ''}">${post.title_ar || post.title_en || ''}</a></h3><p data-en="${post.summary_en || ''}" data-ar="${post.summary_ar || ''}">${post.summary_ar || post.summary_en || ''}</p><a class="text-link" href="#read" data-en="Read the article ↗" data-ar="اقرأ المقال ↗">اقرأ المقال ↗</a>`;
         // Open new articles in a full page instead of a popup
 const articleUrl =
-  'article.html?post=' + encodeURIComponent(f.name);
-
+  'articles/article.html?post=' + encodeURIComponent(f.name);
 // Change both article links to the new page
 card.querySelectorAll('a').forEach(link => {
   link.href = articleUrl;
