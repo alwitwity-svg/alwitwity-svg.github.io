@@ -1,110 +1,25 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Certificates — Ahmed Jawad Witwit</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/professional.css">
-  <link rel="stylesheet" href="css/certificates-custom.css">
-  <script src="js/main.js" defer></script>
-  <style>
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 2rem; }
-    .filter-btn { padding: 0.5rem 1.1rem; border-radius: 999px; border: 1px solid rgba(180,145,75,0.45); background: transparent; color: inherit; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: all 0.2s; }
-    .filter-btn.active, .filter-btn:hover { background: #14213d; color: #f5d076; border-color: #14213d; }
-    .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.5rem; }
-    .cert-card { background: var(--surface, #fff); border: 1px solid rgba(180,145,75,0.3); border-radius: 14px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: transform 0.2s, border-color 0.2s; }
-    .cert-card:hover { transform: translateY(-5px); border-color: #c59b27; box-shadow: 0 12px 24px rgba(0,0,0,0.1); }
-    .cert-img-box { position: relative; width: 100%; height: 220px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 8px; border-bottom: 1px solid rgba(0,0,0,0.06); }
-    .cert-img-box img { width: 100%; height: 100%; object-fit: contain; border-radius: 4px; }
-    .cert-img-box img.rotate-90 { transform: rotate(90deg); width: 204px; height: 270px; object-fit: contain; }
-    .cert-badge { position: absolute; top: 10px; right: 10px; background: #14213d; color: #f5d076; font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px; z-index: 2; }
-    .cert-body { padding: 1.1rem; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 0.6rem; }
-    .cert-issuer { font-size: 0.8rem; font-weight: 700; color: #9a741c; margin: 0; }
-    .cert-title { font-size: 1rem; font-weight: 700; line-height: 1.4; margin: 0.2rem 0 0; }
-    .cert-footer { display: flex; justify-content: space-between; padding-top: 0.6rem; border-top: 1px solid rgba(0,0,0,0.07); font-size: 0.8rem; opacity: 0.85; }
-    .lightbox { display: none; position: fixed; inset: 0; background: rgba(10,15,28,0.93); z-index: 9999; align-items: center; justify-content: center; padding: 1rem; }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 88vw; max-height: 85vh; border-radius: 8px; background: #fff; object-fit: contain; }
-    .lightbox img.rotate-90 { transform: rotate(90deg); max-width: 78vh; max-height: 85vw; }
-    .lightbox button { position: fixed; top: 1rem; right: 1.5rem; font-size: 2rem; color: #fff; background: none; border: none; cursor: pointer; }
-  </style>
-</head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="index.html"><span class="brand-mark">AW</span><span>Ahmed Jawad Witwit</span></a>
-    <nav id="primary-nav" class="primary-nav">
-      <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
-      <a href="about.html" data-en="About" data-ar="نبذة عني">About</a>
-      <a href="experience.html" data-en="Experience" data-ar="الخبرة">Experience</a>
-      <a class="active" href="certificates.html" data-en="Certificates" data-ar="الشهادات">Certificates</a>
-      <a href="education.html" data-en="Education" data-ar="التعليم">Education</a>
-      <a href="projects.html" data-en="Projects" data-ar="المشاريع">Projects</a>
-      <a href="blog.html" data-en="Writing" data-ar="مقالات">Writing</a>
-      <a href="contact.html" data-en="Contact" data-ar="تواصل">Contact</a>
-    </nav>
-    <div class="header-actions">
-      <button class="icon-button" type="button" data-theme-toggle><span data-theme-icon>◐</span></button>
-      <button class="language-toggle" type="button" data-language-toggle>عربي</button>
-    </div>
-  </header>
-
-  <main id="main" class="page-width section-block">
-    <h1 data-en="Certificates & Fellowships" data-ar="الشهادات والزمالات الدولية">Certificates & Fellowships</h1>
-    <p data-en="Click any card to view the full verified certificate." data-ar="اضغط على أي بطاقة لعرض الشهادة المعتمدة بالحجم الكامل.">Click any card to view the full verified certificate.</p>
-    <div class="filter-bar">
-      <button class="filter-btn active" onclick="renderCards('all', this)">All (20)</button>
-      <button class="filter-btn" onclick="renderCards('ai', this)">AI & Digital Skills</button>
-      <button class="filter-btn" onclick="renderCards('mgmt', this)">Management & Leadership</button>
-      <button class="filter-btn" onclick="renderCards('gov', this)">Diplomacy & Governance</button>
-    </div>
-    <div id="gallery" class="cert-grid"></div>
-  </main>
-
-  <div id="modal" class="lightbox" onclick="this.classList.remove('open')">
-    <button type="button">✕</button>
-    <img id="modalImg" src="" alt="Preview">
-  </div>
-
-  <script>
-    const certs = [
-      { p: 30, c: 'gov', tag: 'Diplomacy', org: 'Alison (CPD Certified)', t: 'International Relations', d: 'Oct 2026', r: 0 },
-      { p: 31, c: 'mgmt', tag: 'Management', org: 'Edraak', t: 'Business Process Management (BPM)', d: 'Oct 2026', r: 0 },
-      { p: 32, c: 'ai', tag: 'AI & Tech', org: 'Saïd Business School, Oxford', t: 'AI Essentials', d: 'Nov 2026', r: 0 },
-      { p: 34, c: 'gov', tag: 'Diplomacy', org: 'University of London & SOAS', t: 'Global Diplomacy: The United Nations in the World', d: 'Nov 2026', r: 0 },
-      { p: 35, c: 'ai', tag: 'AI & Tech', org: 'Google', t: 'Uncover Your Transferable Skills with AI', d: 'Oct 2026', r: 0 },
-      { p: 36, c: 'ai', tag: 'Digital Skills', org: 'Edraak', t: 'Information Design Basics', d: 'Sep 2026', r: 0 },
-      { p: 39, c: 'ai', tag: 'AI & Tech', org: 'Edraak & Crescent Petroleum', t: 'Beyond AI: Models, Costs & Challenges', d: 'Oct 2026', r: 0 },
-      { p: 40, c: 'ai', tag: 'AI & Tech', org: 'Edraak & Crescent Petroleum', t: 'Prompt Engineering, Ethics & Bias in AI', d: 'Oct 2026', r: 0 },
-     { p: 41, c: 'mgmt', tag: 'Leadership', org: 'Edraak', t: 'Leading the Change (Change Management)', d: 'Sep 2026', r: 1 },
-      { p: 42, c: 'ai', tag: 'Programming', org: 'University of Michigan', t: 'Programming for Everybody (Python)', d: 'Dec 2026', r: 1 },
-      { p: 43, c: 'gov', tag: 'Language', org: 'Proficiency Assessment', t: 'English Proficiency Test (Score: 94%)', d: 'Sep 2022', r: 1 },
-      { p: 44, c: 'gov', tag: 'Governance', org: 'The Open University (OpenLearn)', t: 'What is Politics?', d: 'Sep 2026', r: 1 },
-      { p: 46, c: 'ai', tag: 'AI & Tech', org: 'Edraak & Crescent Petroleum', t: 'هندسة الأوامر والذكاء الاصطناعي المسؤول', d: 'Oct 2026', r: 1 },
-      { p: 49, c: 'ai', tag: 'AI & Career', org: 'Edraak & Crescent Petroleum', t: 'تخصص الذكاء الاصطناعي من أجل التوظيف', d: 'Aug 2026', r: 1 },
-      { p: 50, c: 'mgmt', tag: 'Management', org: 'Edraak', t: 'إدارة عمليات الأعمال (BPM)', d: 'Oct 2026', r: 1 },
-      { p: 51, c: 'ai', tag: 'Digital Skills', org: 'Edraak', t: 'أساسيات تصميم المعلومات المصورة', d: 'Sep 2026', r: 1 },
-      { p: 52, c: 'ai', tag: 'AI & Tech', org: 'Edraak & Crescent Petroleum', t: 'مدخل إلى الذكاء الاصطناعي التوليدي', d: 'Sep 2026', r: 1 },
-      { p: 53, c: 'ai', tag: 'AI & Tech', org: 'Edraak & Crescent Petroleum', t: 'الذكاء الاصطناعي في بيئة العمل', d: 'Oct 2026', r: 1 },
-      { p: 54, c: 'mgmt', tag: 'Leadership', org: 'Edraak', t: 'قيادة التغيير (إدارة التغيير المؤسسي)', d: 'Sep 2026', r: 1 },
-      { p: 55, c: 'gov', tag: 'Academic', org: 'University of Al-Qadisiyah', t: 'شهادة تقديرية - الندوة العلمية التنموية', d: 'Feb 2018', r: 1 }
-    ];
-    const grid = document.getElementById('gallery');
-    const modal = document.getElementById('modal');
-    const modalImg = document.getElementById('modalImg');
-    function renderCards(f, btn) {
-      if (btn) { document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
-      grid.innerHTML = '';
-      (f === 'all' ? certs : certs.filter(x => x.c === f)).forEach(x => {
-        const src = `certificates/page_${x.p}.jpg`;
-        const el = document.createElement('article');
-        el.className = 'cert-card';
-        el.innerHTML = `<div class="cert-img-box"><span class="cert-badge">${x.tag}</span><img src="${src}" class="${x.r ? 'rotate-90' : ''}" loading="lazy"></div><div class="cert-body"><div><p class="cert-issuer">${x.org}</p><h3 class="cert-title">${x.t}</h3></div><div class="cert-footer"><span>${x.d}</span><span>🔍 View</span></div></div>`;
-        el.onclick = () => { modalImg.src = src; modalImg.className = x.r ? 'rotate-90' : ''; modal.classList.add('open'); };
-        grid.appendChild(el);
-      });
-    }
-    renderCards('all');
-  </script>
-</body>
-</html>
+<!doctype html><html lang="en" dir="ltr"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Certificates — Ahmed Jawad Witwit</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/professional.css"><link rel="stylesheet" href="css/certificates-custom.css"><script src="js/main.js" defer></script>
+<style>
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.5rem 0 2rem}.filter-btn{padding:.55rem 1.1rem;border-radius:999px;border:1px solid #a88b52;background:transparent;color:inherit;cursor:pointer;font-weight:600}.filter-btn.active,.filter-btn:hover{background:#14213d;color:#f5d076}.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.4rem}.cert-card{background:var(--surface,#fff);border:1px solid #b9a37b80;border-radius:14px;overflow:hidden;box-shadow:0 4px 12px #00000012}.cert-open{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:inherit;cursor:zoom-in}.cert-img-box{position:relative;width:100%;height:225px;background:#f8f9fa;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:10px}.cert-img-box img{width:100%;height:100%;object-fit:contain}.cert-img-box img.rotate-90{transform:rotate(90deg);width:190px;height:265px}.cert-badge{position:absolute;top:10px;inset-inline-end:10px;background:#14213d;color:#f5d076;font-size:.72rem;font-weight:700;padding:.25rem .65rem;border-radius:999px}.cert-body{padding:1.1rem;display:flex;flex-direction:column;gap:.6rem}.cert-issuer{font-size:.82rem;font-weight:700;color:#98701a;margin:0}.cert-title{font-size:1rem;line-height:1.45;margin:0}.cert-footer{border-top:1px solid #8883;padding-top:.6rem;display:flex;justify-content:space-between;gap:8px;font-size:.8rem}.lightbox{display:none;position:fixed;inset:0;background:#0a0f1ced;z-index:9999;align-items:center;justify-content:center;padding:3rem 1rem}.lightbox.open{display:flex}.lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;background:white}.lightbox img.rotate-90{transform:rotate(90deg);max-width:78vh;max-height:85vw}.lightbox button{position:absolute;top:10px;inset-inline-end:20px;font-size:2rem;color:#fff;background:#14213d;border:1px solid white;border-radius:8px;cursor:pointer}.cert-open:focus-visible,.filter-btn:focus-visible,.lightbox button:focus-visible{outline:3px solid #b88d23;outline-offset:3px}.cert-status{margin:1rem 0;color:inherit;opacity:.8}
+</style></head><body><a class="skip-link" href="#main" data-en="Skip to content" data-ar="تجاوز إلى المحتوى">Skip to content</a><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">AW</span><span>Ahmed Jawad Witwit</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-menu-toggle><span class="sr-only" data-en="Toggle navigation" data-ar="فتح أو إغلاق القائمة">Toggle navigation</span><span aria-hidden="true">☰</span></button><nav id="primary-nav" class="primary-nav" aria-label="Main navigation"><a href="index.html" data-en="Home" data-ar="الرئيسية" >Home</a>
+<a href="about.html" data-en="About" data-ar="نبذة عني" >About</a>
+<a href="experience.html" data-en="Experience" data-ar="الخبرة" >Experience</a>
+<a href="certificates.html" data-en="Certificates" data-ar="الشهادات" class="active" aria-current="page">Certificates</a>
+<a href="education.html" data-en="Education" data-ar="التعليم" >Education</a>
+<a href="projects.html" data-en="Projects" data-ar="المشاريع" >Projects</a>
+<a href="blog.html" data-en="Writing" data-ar="مقالات" >Writing</a>
+<a href="contact.html" data-en="Contact" data-ar="تواصل" >Contact</a></nav><div class="header-actions"><button class="icon-button" type="button" data-theme-toggle aria-label="Toggle dark mode"><span data-theme-icon>◐</span></button><button class="language-toggle" type="button" data-language-toggle>عربي</button></div></header>
+<main id="main" class="page-width section-block"><h1 data-en="Certificates & Fellowships" data-ar="الشهادات والزمالات الدولية">Certificates & Fellowships</h1><p data-en="Click any card to view the full document." data-ar="اضغط على أي بطاقة لعرض الوثيقة بالحجم الكامل.">Click any card to view the full document.</p><div class="filter-bar" id="filters"><button type="button" class="filter-btn active" data-filter="all" data-en="All" data-ar="الكل">All</button><button type="button" class="filter-btn" data-filter="ai" data-en="AI & Digital Skills" data-ar="الذكاء الاصطناعي والمهارات الرقمية">AI & Digital Skills</button><button type="button" class="filter-btn" data-filter="mgmt" data-en="Management & Leadership" data-ar="الإدارة والقيادة">Management & Leadership</button><button type="button" class="filter-btn" data-filter="gov" data-en="Diplomacy & Governance" data-ar="الدبلوماسية والحوكمة">Diplomacy & Governance</button><button type="button" class="filter-btn" data-filter="other" data-en="Other documents" data-ar="وثائق أخرى">Other documents</button></div><p class="cert-status" id="count" aria-live="polite"></p><div id="gallery" class="cert-grid"></div></main>
+<div id="modal" class="lightbox" role="dialog" aria-modal="true" aria-label="Certificate preview"><button id="close-modal" type="button" aria-label="Close">✕</button><img id="modalImg" alt="Certificate preview"></div><footer class="site-footer"><div class="page-width footer-inner"><a class="footer-brand" href="index.html">Ahmed Jawad Witwit</a><p data-en="Humanitarian action · Human rights · Governance · Project management" data-ar="العمل الإنساني · حقوق الإنسان · الحوكمة · إدارة المشاريع">Humanitarian action · Human rights · Governance · Project management</p><span>© <span data-year>2026</span> Ahmed Jawad Witwit</span></div></footer>
+<script>
+const certs = [{"p": 1, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 1 / Document 1", "d": "", "r": 0}, {"p": 2, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 2 / Document 2", "d": "", "r": 0}, {"p": 3, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 3 / Document 3", "d": "", "r": 0}, {"p": 4, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 4 / Document 4", "d": "", "r": 0}, {"p": 5, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 5 / Document 5", "d": "", "r": 0}, {"p": 6, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 6 / Document 6", "d": "", "r": 0}, {"p": 7, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 7 / Document 7", "d": "", "r": 0}, {"p": 8, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 8 / Document 8", "d": "", "r": 0}, {"p": 9, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 9 / Document 9", "d": "", "r": 0}, {"p": 10, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 10 / Document 10", "d": "", "r": 0}, {"p": 11, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 11 / Document 11", "d": "", "r": 0}, {"p": 12, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 12 / Document 12", "d": "", "r": 0}, {"p": 13, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 13 / Document 13", "d": "", "r": 0}, {"p": 14, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 14 / Document 14", "d": "", "r": 0}, {"p": 15, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 15 / Document 15", "d": "", "r": 0}, {"p": 16, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 16 / Document 16", "d": "", "r": 0}, {"p": 17, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 17 / Document 17", "d": "", "r": 0}, {"p": 18, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 18 / Document 18", "d": "", "r": 0}, {"p": 19, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 19 / Document 19", "d": "", "r": 0}, {"p": 20, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 20 / Document 20", "d": "", "r": 0}, {"p": 21, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 21 / Document 21", "d": "", "r": 0}, {"p": 22, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 22 / Document 22", "d": "", "r": 0}, {"p": 23, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 23 / Document 23", "d": "", "r": 0}, {"p": 24, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 24 / Document 24", "d": "", "r": 0}, {"p": 25, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 25 / Document 25", "d": "", "r": 0}, {"p": 26, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 26 / Document 26", "d": "", "r": 0}, {"p": 27, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 27 / Document 27", "d": "", "r": 0}, {"p": 28, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 28 / Document 28", "d": "", "r": 0}, {"p": 29, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 29 / Document 29", "d": "", "r": 0}, {"p": 30, "c": "gov", "tag": "Diplomacy", "org": "Alison (CPD Certified)", "t": "International Relations", "d": "Oct 2026", "r": 0}, {"p": 31, "c": "mgmt", "tag": "Management", "org": "Edraak", "t": "Business Process Management (BPM)", "d": "Oct 2026", "r": 0}, {"p": 32, "c": "ai", "tag": "AI & Tech", "org": "Saïd Business School, Oxford", "t": "AI Essentials", "d": "Nov 2026", "r": 0}, {"p": 33, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 33 / Document 33", "d": "", "r": 0}, {"p": 34, "c": "gov", "tag": "Diplomacy", "org": "University of London & SOAS", "t": "Global Diplomacy: The United Nations in the World", "d": "Nov 2026", "r": 0}, {"p": 35, "c": "ai", "tag": "AI & Tech", "org": "Google", "t": "Uncover Your Transferable Skills with AI", "d": "Oct 2026", "r": 0}, {"p": 36, "c": "ai", "tag": "Digital Skills", "org": "Edraak", "t": "Information Design Basics", "d": "Sep 2026", "r": 0}, {"p": 37, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 37 / Document 37", "d": "", "r": 0}, {"p": 38, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 38 / Document 38", "d": "", "r": 0}, {"p": 39, "c": "ai", "tag": "AI & Tech", "org": "Edraak & Crescent Petroleum", "t": "Beyond AI: Models, Costs & Challenges", "d": "Oct 2026", "r": 0}, {"p": 40, "c": "ai", "tag": "AI & Tech", "org": "Edraak & Crescent Petroleum", "t": "Prompt Engineering, Ethics & Bias in AI", "d": "Oct 2026", "r": 0}, {"p": 41, "c": "mgmt", "tag": "Leadership", "org": "Edraak", "t": "Leading the Change (Change Management)", "d": "Sep 2026", "r": 1}, {"p": 42, "c": "ai", "tag": "Programming", "org": "University of Michigan", "t": "Programming for Everybody (Python)", "d": "Dec 2026", "r": 1}, {"p": 43, "c": "gov", "tag": "Language", "org": "Proficiency Assessment", "t": "English Proficiency Test (Score: 94%)", "d": "Sep 2022", "r": 1}, {"p": 44, "c": "gov", "tag": "Governance", "org": "The Open University (OpenLearn)", "t": "What is Politics?", "d": "Sep 2026", "r": 1}, {"p": 45, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 45 / Document 45", "d": "", "r": 0}, {"p": 46, "c": "ai", "tag": "AI & Tech", "org": "Edraak & Crescent Petroleum", "t": "هندسة الأوامر والذكاء الاصطناعي المسؤول", "d": "Oct 2026", "r": 1}, {"p": 47, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 47 / Document 47", "d": "", "r": 0}, {"p": 48, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 48 / Document 48", "d": "", "r": 0}, {"p": 49, "c": "ai", "tag": "AI & Career", "org": "Edraak & Crescent Petroleum", "t": "تخصص الذكاء الاصطناعي من أجل التوظيف", "d": "Aug 2026", "r": 1}, {"p": 50, "c": "mgmt", "tag": "Management", "org": "Edraak", "t": "إدارة عمليات الأعمال (BPM)", "d": "Oct 2026", "r": 1}, {"p": 51, "c": "ai", "tag": "Digital Skills", "org": "Edraak", "t": "أساسيات تصميم المعلومات المصورة", "d": "Sep 2026", "r": 1}, {"p": 52, "c": "ai", "tag": "AI & Tech", "org": "Edraak & Crescent Petroleum", "t": "مدخل إلى الذكاء الاصطناعي التوليدي", "d": "Sep 2026", "r": 1}, {"p": 53, "c": "ai", "tag": "AI & Tech", "org": "Edraak & Crescent Petroleum", "t": "الذكاء الاصطناعي في بيئة العمل", "d": "Oct 2026", "r": 1}, {"p": 54, "c": "mgmt", "tag": "Leadership", "org": "Edraak", "t": "قيادة التغيير (إدارة التغيير المؤسسي)", "d": "Sep 2026", "r": 1}, {"p": 55, "c": "gov", "tag": "Academic", "org": "University of Al-Qadisiyah", "t": "شهادة تقديرية - الندوة العلمية التنموية", "d": "Feb 2018", "r": 1}, {"p": 56, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 56 / Document 56", "d": "", "r": 0}, {"p": 57, "c": "other", "tag": "Document", "org": "", "t": "وثيقة رقم 57 / Document 57", "d": "", "r": 0}];
+const grid=document.getElementById('gallery'),modal=document.getElementById('modal'),modalImg=document.getElementById('modalImg'),count=document.getElementById('count');
+let filter='all',lastButton=null;
+function ar(){return document.documentElement.lang==='ar'||document.documentElement.dir==='rtl';}
+function renderCards(){grid.replaceChildren();const list=filter==='all'?certs:certs.filter(x=>x.c===filter);count.textContent=(ar()?'عدد العناصر المعروضة: ':'Showing: ')+list.length;
+for(const x of list){const src='certificates/page_'+x.p+'.jpg';const card=document.createElement('article');card.className='cert-card';const btn=document.createElement('button');btn.type='button';btn.className='cert-open';btn.setAttribute('aria-label',(ar()?'عرض الوثيقة رقم ':'View document ')+x.p);const imageBox=document.createElement('div');imageBox.className='cert-img-box';const badge=document.createElement('span');badge.className='cert-badge';badge.textContent=x.tag;const img=document.createElement('img');img.src=src;img.loading='lazy';img.alt=x.t;img.className=x.r?'rotate-90':'';img.onerror=()=>{card.remove();count.textContent=(ar()?'عدد الصور المتاحة: ':'Available images: ')+grid.children.length;};imageBox.append(badge,img);const body=document.createElement('div');body.className='cert-body';const issuer=document.createElement('p');issuer.className='cert-issuer';issuer.textContent=x.org;const title=document.createElement('h3');title.className='cert-title';title.textContent=x.t;const foot=document.createElement('div');foot.className='cert-footer';const date=document.createElement('span');date.textContent=x.d;const view=document.createElement('span');view.textContent=ar()?'تكبير الصورة 🔍':'View 🔍';foot.append(date,view);body.append(issuer,title,foot);btn.append(imageBox,body);btn.addEventListener('click',()=>{lastButton=btn;modalImg.src=src;modalImg.className=x.r?'rotate-90':'';modal.classList.add('open');document.getElementById('close-modal').focus();});card.append(btn);grid.append(card);}}
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('.filter-btn').forEach(x=>x.classList.toggle('active',x===b));renderCards();});
+function closeModal(){modal.classList.remove('open');modalImg.removeAttribute('src');if(lastButton)lastButton.focus();}
+document.getElementById('close-modal').addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal();});
+new MutationObserver(renderCards).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});renderCards();
+</script></body></html>
