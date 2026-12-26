@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الشهادات والزمالات | أحمد جواد وتوت</title>
 <meta name="description" content="الشهادات والزمالات والتطوير المهني لأحمد جواد وتوت">
 
@@ -14,12 +14,27 @@
 :root {
   --cert-accent: #176b5b;
   --cert-border: #b4c5bd;
+  --cert-bg: #f5f6f3;
 }
 
-.cert-wrap { padding: 2.5rem 0 5rem; }
-.cert-intro { max-width: 780px; margin: 0 auto 2.5rem; text-align: center; }
-.cert-intro h1 { font-size: clamp(2rem,4vw,3.4rem); line-height: 1.25; }
-.cert-intro p { line-height: 1.8; }
+.cert-wrap {
+  padding: 2.5rem 0 5rem;
+}
+
+.cert-intro {
+  max-width: 780px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.cert-intro h1 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.25;
+}
+
+.cert-intro p {
+  line-height: 1.8;
+}
 
 .cert-filter {
   display: flex;
@@ -28,6 +43,7 @@
   justify-content: center;
   margin: 1.7rem 0;
 }
+
 .cert-filter button {
   border: 1px solid #a4b6b0;
   background: transparent;
@@ -36,42 +52,53 @@
   border-radius: 999px;
   font: inherit;
   cursor: pointer;
+  transition: background .2s, color .2s;
 }
+
 .cert-filter button.active {
   background: var(--cert-accent);
   color: #fff;
   border-color: var(--cert-accent);
 }
+
 .cert-search {
   display: block;
-  width: min(100%,520px);
+  width: min(100%, 520px);
   margin: 20px auto;
   padding: 13px 18px;
   border: 1px solid #a4b6b0;
   border-radius: 12px;
-  background: var(--surface,#fff);
+  background: var(--surface, #fff);
   color: inherit;
   font: inherit;
 }
-.cert-count { text-align: center; margin: 1rem 0 2rem; opacity: .8; }
+
+.cert-count {
+  text-align: center;
+  margin: 1rem 0 2rem;
+  opacity: .8;
+}
 
 .cert-grid {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
+
 .cert-card {
   border: 1px solid var(--cert-border);
   border-radius: 18px;
-  background: var(--surface,#fff);
+  background: var(--surface, #fff);
   overflow: hidden;
   box-shadow: 0 8px 25px #092b1e12;
-  transition: transform .25s ease,box-shadow .25s ease;
+  transition: transform .25s ease, box-shadow .25s ease;
 }
+
 .cert-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 14px 32px #092b1e22;
 }
+
 .cert-card > button {
   width: 100%;
   height: 100%;
@@ -84,41 +111,56 @@
   display: flex;
   flex-direction: column;
 }
-.cert-card > button:disabled { cursor: default; }
+
+.cert-card > button:disabled {
+  cursor: default;
+}
+
 .cert-image {
   height: 240px;
-  background: #f5f6f3;
+  background: var(--cert-bg);
   padding: 15px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
 }
+
 .cert-image img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
+  object-position: center;
 }
+
 .cert-info {
   padding: 20px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
+
 .cert-info h3 {
   font-size: 1.08rem;
   line-height: 1.6;
   margin: 8px 0;
   overflow-wrap: anywhere;
 }
+
 .cert-issuer {
   color: var(--cert-accent);
   font-size: .85rem;
   font-weight: 700;
   overflow-wrap: anywhere;
 }
-.cert-info p { font-size: .9rem; line-height: 1.8; margin: .4rem 0; }
+
+.cert-info p {
+  font-size: .9rem;
+  line-height: 1.8;
+  margin: .4rem 0;
+}
+
 .cert-view {
   display: block;
   margin-top: auto;
@@ -127,16 +169,30 @@
   color: var(--cert-accent);
   font-weight: 700;
 }
-.cert-image-error { color: #64748b; text-align: center; font-size: .9rem; }
-.cert-empty { grid-column: 1/-1; text-align: center; padding: 35px; }
+
+.cert-image-error {
+  color: #64748b;
+  text-align: center;
+  font-size: .9rem;
+}
+
+.cert-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 35px;
+}
 
 /* Certificate viewer */
-.cert-dialog[hidden] { display: none !important; }
+
+.cert-dialog[hidden] {
+  display: none !important;
+}
+
 .cert-dialog {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(8,18,27,.96);
+  background: rgba(8, 18, 27, .96);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -144,6 +200,7 @@
   padding: 72px 16px 24px;
   color: #fff;
 }
+
 .cert-dialog-toolbar {
   position: absolute;
   top: 14px;
@@ -153,7 +210,13 @@
   align-items: center;
   gap: 12px;
 }
-.cert-dialog-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.cert-dialog-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .cert-dialog button,
 .cert-dialog a {
   border: 1px solid #ffffff80;
@@ -165,7 +228,12 @@
   text-decoration: none;
   cursor: pointer;
 }
-.cert-dialog button:disabled { opacity: .4; cursor: not-allowed; }
+
+.cert-dialog button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
 .cert-dialog figure {
   margin: 0;
   width: 100%;
@@ -175,9 +243,10 @@
   flex-direction: column;
   align-items: center;
 }
+
 .cert-dialog-image-wrap {
   width: 100%;
-  height: min(70vh,760px);
+  height: min(70vh, 760px);
   overflow: auto;
   display: flex;
   align-items: center;
@@ -185,10 +254,12 @@
   background: #17242c;
   border-radius: 10px;
 }
+
 .cert-dialog-image-wrap.zoomed {
   display: block;
   text-align: center;
 }
+
 .cert-dialog img {
   display: block;
   max-width: 100%;
@@ -197,24 +268,27 @@
   margin: auto;
   background: #fff;
 }
+
 .cert-dialog-image-wrap.zoomed img {
   max-width: none;
   max-height: none;
   width: 150%;
   height: auto;
 }
+
 .cert-dialog figcaption {
   padding: 12px;
   text-align: center;
   line-height: 1.7;
 }
+
 .cert-dialog-nav {
   display: flex;
   gap: 12px;
   justify-content: center;
   margin-top: 8px;
 }
-.cert-dialog-error { color: #fff; padding: 20px; }
+
 .cert-search:focus-visible,
 .cert-filter button:focus-visible,
 .cert-card button:focus-visible,
@@ -224,77 +298,255 @@
   outline-offset: 3px;
 }
 
-@media(max-width:900px) {
-  .cert-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+/* Tablet */
+
+@media (max-width: 900px) {
+  .cert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
-@media(max-width:600px) {
-  .cert-grid { grid-template-columns: 1fr; }
-  .cert-image { height: 220px; }
-  .cert-dialog { padding-top: 110px; }
-  .cert-dialog-toolbar { align-items: flex-start; }
-  .cert-dialog-image-wrap { height: 60vh; }
-  .cert-dialog button,.cert-dialog a { padding: 7px 9px; font-size: .85rem; }
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .cert-wrap {
+    padding: 1.5rem 0 3rem;
+  }
+
+  .cert-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .cert-image {
+    height: 220px;
+  }
+
+  .cert-info {
+    padding: 18px;
+  }
+
+  .cert-filter {
+    gap: .45rem;
+  }
+
+  .cert-filter button {
+    font-size: .85rem;
+    padding: .55rem .85rem;
+  }
+
+  .cert-dialog {
+    padding-top: 110px;
+  }
+
+  .cert-dialog-toolbar {
+    align-items: flex-start;
+  }
+
+  .cert-dialog-image-wrap {
+    height: 60vh;
+  }
+
+  .cert-dialog button,
+  .cert-dialog a {
+    padding: 7px 9px;
+    font-size: .85rem;
+  }
 }
-@media(prefers-reduced-motion:reduce) {
-  .cert-card { transition: none; }
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-card {
+    transition: none;
+  }
 }
-@media(prefers-color-scheme:dark) {
-  .cert-card { background: var(--surface,#1e302a); }
-  .cert-image { background: #eceeeb; }
-  .cert-issuer,.cert-view { color: #69d5b6; }
+
+/* Dark mode */
+
+@media (prefers-color-scheme: dark) {
+  .cert-card {
+    background: var(--surface, #1e302a);
+  }
+
+  .cert-image {
+    background: #eceeeb;
+  }
+
+  .cert-issuer,
+  .cert-view {
+    color: #69d5b6;
+  }
+}
+
+/* Print improvements */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .cert-filter,
+  .cert-search,
+  .cert-dialog {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .cert-wrap {
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .cert-intro {
+    margin-bottom: 20px;
+  }
+
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .cert-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+  }
+
+  .cert-card > button {
+    height: auto;
+    color: #111;
+  }
+
+  .cert-image {
+    height: 150px;
+    background: #fff;
+    padding: 8px;
+  }
+
+  .cert-info {
+    padding: 10px;
+  }
+
+  .cert-info h3 {
+    font-size: 11pt;
+  }
+
+  .cert-info p {
+    font-size: 9pt;
+  }
+
+  .cert-issuer {
+    color: #176b5b !important;
+  }
+
+  .cert-view {
+    display: none;
+  }
+
+  .cert-count {
+    margin-bottom: 15px;
+  }
 }
 </style>
 </head>
 
 <body>
-<a class="skip-link" href="#main" data-ar="تجاوز إلى المحتوى" data-en="Skip to content">تجاوز إلى المحتوى</a>
+
+<a class="skip-link" href="#main"
+   data-ar="تجاوز إلى المحتوى"
+   data-en="Skip to content">
+  تجاوز إلى المحتوى
+</a>
 
 <header class="site-header">
   <a class="brand" href="index.html">
     <span class="brand-mark">AW</span>
     <span>Ahmed Jawad Witwit</span>
   </a>
-  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-menu-toggle>
-    <span class="sr-only" data-ar="فتح القائمة" data-en="Toggle navigation">فتح القائمة</span>
+
+  <button class="menu-toggle" type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          data-menu-toggle>
+    <span class="sr-only"
+          data-ar="فتح القائمة"
+          data-en="Toggle navigation">فتح القائمة</span>
     <span aria-hidden="true">☰</span>
   </button>
+
   <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
-    <a href="index.html" data-en="Home" data-ar="الرئيسية">الرئيسية</a>
-    <a href="about.html" data-en="About" data-ar="نبذة عني">نبذة عني</a>
-    <a href="experience.html" data-en="Experience" data-ar="الخبرة">الخبرة</a>
-    <a href="certificates.html" data-en="Certificates" data-ar="الشهادات" class="active" aria-current="page">الشهادات</a>
-    <a href="education.html" data-en="Education" data-ar="التعليم">التعليم</a>
-    <a href="projects.html" data-en="Projects" data-ar="المشاريع">المشاريع</a>
-    <a href="blog.html" data-en="Writing" data-ar="مقالات">مقالات</a>
-    <a href="contact.html" data-en="Contact" data-ar="تواصل">تواصل</a>
+    <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+    <a href="about.html" data-ar="نبذة عني" data-en="About">نبذة عني</a>
+    <a href="experience.html" data-ar="الخبرة" data-en="Experience">الخبرة</a>
+    <a href="certificates.html" class="active" aria-current="page"
+       data-ar="الشهادات" data-en="Certificates">الشهادات</a>
+    <a href="education.html" data-ar="التعليم" data-en="Education">التعليم</a>
+    <a href="projects.html" data-ar="المشاريع" data-en="Projects">المشاريع</a>
+    <a href="blog.html" data-ar="مقالات" data-en="Writing">مقالات</a>
+    <a href="contact.html" data-ar="تواصل" data-en="Contact">تواصل</a>
   </nav>
+
   <div class="header-actions">
-    <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle dark mode">
+    <button class="icon-button" type="button"
+            data-theme-toggle aria-label="Toggle dark mode">
       <span data-theme-icon>◐</span>
     </button>
-    <button class="language-toggle" type="button" data-language-toggle>English</button>
+    <button class="language-toggle" type="button"
+            data-language-toggle>English</button>
   </div>
 </header>
 
 <main id="main" class="page-width cert-wrap">
   <div class="cert-intro">
-    <p class="eyebrow" data-ar="التعلّم والتطوير المهني" data-en="LEARNING & PROFESSIONAL DEVELOPMENT">التعلّم والتطوير المهني</p>
-    <h1 data-ar="الشهادات والزمالات" data-en="Certificates & Fellowships">الشهادات والزمالات</h1>
+    <p class="eyebrow"
+       data-ar="التعلّم والتطوير المهني"
+       data-en="LEARNING & PROFESSIONAL DEVELOPMENT">
+      التعلّم والتطوير المهني
+    </p>
+
+    <h1 data-ar="الشهادات والزمالات"
+        data-en="Certificates & Fellowships">
+      الشهادات والزمالات
+    </h1>
+
     <p data-ar="معرض للشهادات المهنية والزمالات والتدريب والعضويات والتكريمات. اختر أي شهادة لعرض وثيقتها الأصلية."
        data-en="A portfolio of professional certificates, fellowships, training, memberships and recognition. Select a certificate to view its original document.">
-       معرض للشهادات المهنية والزمالات والتدريب والعضويات والتكريمات. اختر أي شهادة لعرض وثيقتها الأصلية.
+      معرض للشهادات المهنية والزمالات والتدريب والعضويات والتكريمات. اختر أي شهادة لعرض وثيقتها الأصلية.
     </p>
   </div>
 
   <div id="cert-filters" class="cert-filter" aria-label="Certificate categories">
-    <button type="button" data-group="all" class="active" data-ar="الكل" data-en="All">الكل</button>
-    <button type="button" data-group="professional" data-ar="التدريب المهني" data-en="Professional training">التدريب المهني</button>
-    <button type="button" data-group="governance" data-ar="الدبلوماسية والحوكمة" data-en="Governance & diplomacy">الدبلوماسية والحوكمة</button>
-    <button type="button" data-group="digital" data-ar="الذكاء الاصطناعي والمهارات الرقمية" data-en="AI & digital skills">الذكاء الاصطناعي والمهارات الرقمية</button>
-    <button type="button" data-group="recognition" data-ar="العضويات والتكريمات" data-en="Memberships & recognition">العضويات والتكريمات</button>
+    <button type="button" data-group="all" class="active"
+            data-ar="الكل" data-en="All">الكل</button>
+    <button type="button" data-group="professional"
+            data-ar="التدريب المهني" data-en="Professional training">التدريب المهني</button>
+    <button type="button" data-group="governance"
+            data-ar="الدبلوماسية والحوكمة" data-en="Governance & diplomacy">الدبلوماسية والحوكمة</button>
+    <button type="button" data-group="digital"
+            data-ar="الذكاء الاصطناعي والمهارات الرقمية"
+            data-en="AI & digital skills">الذكاء الاصطناعي والمهارات الرقمية</button>
+    <button type="button" data-group="recognition"
+            data-ar="العضويات والتكريمات"
+            data-en="Memberships & recognition">العضويات والتكريمات</button>
   </div>
 
-  <input type="search" id="cert-search" class="cert-search"
+  <input type="search"
+         id="cert-search"
+         class="cert-search"
          placeholder="ابحث عن شهادة أو جهة إصدار..."
          aria-label="البحث في الشهادات">
 
@@ -302,20 +554,29 @@
   <div id="cert-grid" class="cert-grid"></div>
 </main>
 
-<div id="cert-dialog" class="cert-dialog" role="dialog" aria-modal="true" aria-label="عرض الشهادة" hidden>
+<div id="cert-dialog" class="cert-dialog"
+     role="dialog" aria-modal="true"
+     aria-label="عرض الشهادة" hidden>
+
   <div class="cert-dialog-toolbar">
     <div class="cert-dialog-actions">
       <button id="cert-zoom" type="button">تكبير +</button>
-      <a id="cert-original" href="#" target="_blank" rel="noopener">فتح الأصل ↗</a>
+      <a id="cert-original" href="#" target="_blank" rel="noopener">
+        فتح الأصل ↗
+      </a>
     </div>
-    <button id="cert-close" type="button" aria-label="إغلاق">إغلاق ×</button>
+    <button id="cert-close" type="button" aria-label="إغلاق">
+      إغلاق ×
+    </button>
   </div>
+
   <figure>
     <div id="cert-image-wrap" class="cert-dialog-image-wrap">
       <img id="cert-large" alt="">
     </div>
     <figcaption id="cert-caption"></figcaption>
   </figure>
+
   <div class="cert-dialog-nav">
     <button id="cert-prev" type="button">السابق</button>
     <button id="cert-next" type="button">التالي</button>
@@ -325,20 +586,15 @@
 <footer class="site-footer">
   <div class="page-width footer-inner">
     <a class="footer-brand" href="index.html">Ahmed Jawad Witwit</a>
-    <p data-en="Humanitarian action · Human rights · Governance · Project management"
-       data-ar="العمل الإنساني · حقوق الإنسان · الحوكمة · إدارة المشاريع">
-       العمل الإنساني · حقوق الإنسان · الحوكمة · إدارة المشاريع
+    <p data-ar="العمل الإنساني · حقوق الإنسان · الحوكمة · إدارة المشاريع"
+       data-en="Humanitarian action · Human rights · Governance · Project management">
+      العمل الإنساني · حقوق الإنسان · الحوكمة · إدارة المشاريع
     </p>
     <span>© <span data-year>2026</span> Ahmed Jawad Witwit</span>
   </div>
 </footer>
 
 <script>
-/*
-  Each record keeps the original image ID.
-  Arabic and English texts are editorial translations.
-  Unverified details are not presented as verified credentials.
-*/
 const certificates = [
   {id:1,group:"professional",ar:"زمالة قادة الديمقراطية",en:"Leaders for Democracy Fellowship",issuerAr:"جامعة جورج ميسون",issuerEn:"George Mason University",descAr:"زمالة في القيادة والديمقراطية وتحليل النزاعات وحلها.",descEn:"Fellowship focused on leadership, democracy, and conflict analysis and resolution."},
   {id:2,group:"professional",ar:"زمالة أكاديمية",en:"Academic Fellowship",issuerAr:"جامعة فرجينيا، مركز السياسة",issuerEn:"University of Virginia, Center for Politics",descAr:"زمالة أكاديمية من مركز السياسة في جامعة فرجينيا.",descEn:"Academic fellowship at the University of Virginia Center for Politics."},
@@ -349,11 +605,11 @@ const certificates = [
   {id:13,group:"governance",ar:"مراقبة العملية السياسية",en:"Political Process Monitoring",issuerAr:"المعهد الديمقراطي الوطني",issuerEn:"National Democratic Institute (NDI)",descAr:"تدريب تمهيدي في مراقبة العملية السياسية.",descEn:"Introductory training in political process monitoring."},
   {id:20,group:"professional",ar:"إدارة الدورة التدريبية",en:"Training Cycle Management",issuerAr:"أكاديمية القيادة الإنسانية، كايا",issuerEn:"Humanitarian Leadership Academy, Kaya",descAr:"إتمام دورة في إدارة الدورة التدريبية، 2019.",descEn:"Completed a course in training cycle management, 2019."},
   {id:21,group:"professional",ar:"مستقبل العمل الإنساني واستشرافه",en:"Humanitarian Futures and Foresight",issuerAr:"أكاديمية القيادة الإنسانية، كايا",issuerEn:"Humanitarian Leadership Academy, Kaya",descAr:"دورة في استشراف مستقبل العمل الإنساني، 2019.",descEn:"Course on humanitarian futures and foresight, 2019."},
-  {id:4,group:"professional",ar:"الحماية في الاستجابة الإنسانية",en:"Protection in Humanitarian Response",issuerAr:"جهات إنسانية مشاركة",issuerEn:"Participating humanitarian organizations",descAr:"وثيقة حضور تدريب يتعلق بالحماية في الاستجابة الإنسانية بالعراق.",descEn:"Attendance document for training on protection in humanitarian response in Iraq."},
+  {id:4,group:"professional",ar:"الحماية في الاستجابة الإنسانية",en:"Protection in Humanitarian Response",issuerAr:"",issuerEn:"",descAr:"وثيقة حضور تدريب يتعلق بالحماية في الاستجابة الإنسانية بالعراق.",descEn:"Attendance document for training on protection in humanitarian response in Iraq."},
   {id:5,group:"governance",ar:"برنامج قادة الديمقراطية",en:"Leaders for Democracy Program",issuerAr:"برنامج قادة الديمقراطية",issuerEn:"Leaders for Democracy Program",descAr:"وثيقة مشاركة في برنامج قادة الديمقراطية.",descEn:"Document recognizing participation in the Leaders for Democracy program."},
-  {id:6,group:"professional",ar:"المشاركة المجتمعية",en:"Community Participation",issuerAr:"جهات تدريبية مشاركة",issuerEn:"Participating training organizations",descAr:"شهادة مشاركة في نشاط تدريبي مجتمعي.",descEn:"Certificate of participation in a community-focused training activity."},
-  {id:9,group:"professional",ar:"تنظيم التغيير الاجتماعي اللاعنفي",en:"Organizing for Nonviolent Social Change",issuerAr:"جهات عراقية ودولية مشاركة",issuerEn:"Participating Iraqi and international organizations",descAr:"تدريب حول التغيير الاجتماعي اللاعنفي، بغداد، 2003.",descEn:"Training on nonviolent social change, Baghdad, 2003."},
-  {id:10,group:"professional",ar:"مهارات التنمية الاقتصادية المحلية",en:"Local Economic Development Skills",issuerAr:"جهة تدريب محلية",issuerEn:"Local training organization",descAr:"تدريب في مهارات التنمية الاقتصادية المحلية.",descEn:"Training in local economic development skills."},
+  {id:6,group:"professional",ar:"المشاركة المجتمعية",en:"Community Participation",issuerAr:"",issuerEn:"",descAr:"شهادة مشاركة في نشاط تدريبي مجتمعي.",descEn:"Certificate of participation in a community-focused training activity."},
+  {id:9,group:"professional",ar:"تنظيم التغيير الاجتماعي اللاعنفي",en:"Organizing for Nonviolent Social Change",issuerAr:"",issuerEn:"",descAr:"تدريب حول التغيير الاجتماعي اللاعنفي، بغداد، 2003.",descEn:"Training on nonviolent social change, Baghdad, 2003."},
+  {id:10,group:"professional",ar:"مهارات التنمية الاقتصادية المحلية",en:"Local Economic Development Skills",issuerAr:"",issuerEn:"",descAr:"تدريب في مهارات التنمية الاقتصادية المحلية.",descEn:"Training in local economic development skills."},
   {id:14,group:"digital",ar:"أساسيات الإنترنت والويب",en:"Internet and World Wide Web Fundamentals",issuerAr:"مايكروسوفت، برنامج Unlimited Potential",issuerEn:"Microsoft Unlimited Potential",descAr:"إتمام دورة أساسيات الإنترنت والويب.",descEn:"Completed a course in internet and web fundamentals."},
   {id:15,group:"digital",ar:"أساسيات الجداول الإلكترونية",en:"Spreadsheet Fundamentals",issuerAr:"مايكروسوفت، برنامج Unlimited Potential",issuerEn:"Microsoft Unlimited Potential",descAr:"إتمام دورة أساسيات الجداول الإلكترونية.",descEn:"Completed a course in spreadsheet fundamentals."},
   {id:55,group:"recognition",ar:"شهادة تقدير للمشاركة في ندوة علمية",en:"Recognition for Scientific Seminar Participation",issuerAr:"جامعة القادسية",issuerEn:"University of Al-Qadisiyah",descAr:"شهادة تقدير للمشاركة في ندوة علمية تنموية.",descEn:"Recognition for participation in a scientific development seminar."},
@@ -385,10 +641,10 @@ const certificates = [
   {id:54,group:"digital",ar:"قيادة التغيير وإدارته",en:"Leading and Managing Change",issuerAr:"إدراك",issuerEn:"Edraak",descAr:"شهادة إتمام دورة في إدارة التغيير المؤسسي.",descEn:"Certificate of completion in organizational change management."},
   {id:16,group:"recognition",ar:"الحوكمة المحلية الشاملة والشفافة",en:"Inclusive and Transparent Local Governance",issuerAr:"برنامج الحوكمة المحلية الشاملة والشفافة",issuerEn:"Inclusive and Transparent Local Governance Program",descAr:"خطاب تقدير للمشاركة في برنامج الحوكمة المحلية الشاملة والشفافة، 2021–2022.",descEn:"Letter of appreciation for participation in the Inclusive and Transparent Local Governance program, 2021–2022."},
   {id:12,group:"recognition",ar:"عضوية اتحاد رجال الأعمال العراقيين",en:"Iraqi Businessmen Union Membership",issuerAr:"اتحاد رجال الأعمال العراقيين، بغداد",issuerEn:"Iraqi Businessmen Union, Baghdad",descAr:"شهادة عضوية في اتحاد رجال الأعمال العراقيين.",descEn:"Membership certificate from the Iraqi Businessmen Union."},
-  {id:17,group:"recognition",ar:"شكر وتقدير للمشاركة المجتمعية",en:"Recognition for Community Participation",issuerAr:"جهة عراقية محلية",issuerEn:"Local Iraqi organization",descAr:"وثيقة شكر وتقدير عن المشاركة في نشاط مجتمعي.",descEn:"Letter of appreciation for participation in a community activity."},
+  {id:17,group:"recognition",ar:"شكر وتقدير للمشاركة المجتمعية",en:"Recognition for Community Participation",issuerAr:"",issuerEn:"",descAr:"وثيقة شكر وتقدير عن المشاركة في نشاط مجتمعي.",descEn:"Letter of appreciation for participation in a community activity."},
   {id:18,group:"recognition",ar:"تقدير من معهد تقارير الحرب والسلام",en:"Recognition from IWPR",issuerAr:"معهد تقارير الحرب والسلام",issuerEn:"Institute for War & Peace Reporting",descAr:"وثيقة تقدير صادرة عن معهد تقارير الحرب والسلام.",descEn:"Recognition document issued by the Institute for War & Peace Reporting."},
   {id:19,group:"recognition",ar:"شهادة تقدير باللغة الإسبانية",en:"Spanish-Language Certificate of Recognition",issuerAr:"Fuerza de Tarea Quisqueya",issuerEn:"Fuerza de Tarea Quisqueya",descAr:"شهادة تقدير باللغة الإسبانية عن التعاون والدعم.",descEn:"Spanish-language certificate recognizing cooperation and support."},
-  {id:56,group:"recognition",ar:"شهادة شكر وتقدير مهنية",en:"Professional Letter of Appreciation",issuerAr:"جهة عراقية",issuerEn:"Iraqi organization",descAr:"وثيقة شكر وتقدير رسمية.",descEn:"Official letter of appreciation."},
+  {id:56,group:"recognition",ar:"شهادة شكر وتقدير مهنية",en:"Professional Letter of Appreciation",issuerAr:"",issuerEn:"",descAr:"وثيقة شكر وتقدير رسمية.",descEn:"Official letter of appreciation."},
   {id:57,group:"recognition",ar:"وثيقة إدارية من جامعة القادسية",en:"Administrative Document from Al-Qadisiyah University",issuerAr:"جامعة القادسية",issuerEn:"University of Al-Qadisiyah",descAr:"وثيقة إدارية رسمية صادرة عن جامعة القادسية.",descEn:"Official administrative document issued by the University of Al-Qadisiyah."}
 ];
 
@@ -416,10 +672,10 @@ const certificates = [
 
   const isArabic = () => document.documentElement.lang === 'ar';
   const lang = () => isArabic() ? 'ar' : 'en';
-  const text = (ar,en) => isArabic() ? ar : en;
+  const text = (ar, en) => isArabic() ? ar : en;
   const path = item => `certificates/page_${item.id}.jpg`;
 
-  function label(item,field) {
+  function label(item, field) {
     if (field === 'title') return item[lang()];
     if (field === 'issuer') return item[isArabic() ? 'issuerAr' : 'issuerEn'];
     return item[isArabic() ? 'descAr' : 'descEn'];
@@ -433,16 +689,16 @@ const certificates = [
     imageWrap.classList.remove('zoomed');
 
     large.src = path(item);
-    large.alt = label(item,'title');
-    caption.textContent = `${label(item,'title')} | ${label(item,'issuer')}`;
+    large.alt = label(item, 'title');
+    caption.textContent = `${label(item, 'title')} | ${label(item, 'issuer')}`;
     original.href = path(item);
 
     prev.disabled = current === 0;
     next.disabled = current === visible.length - 1;
-    zoom.textContent = text('تكبير +','Zoom +');
+    zoom.textContent = text('تكبير +', 'Zoom +');
   }
 
-  function openViewer(item,button) {
+  function openViewer(item, button) {
     lastFocused = button;
     current = visible.findIndex(x => x.id === item.id);
     if (current < 0) return;
@@ -468,7 +724,7 @@ const certificates = [
 
     const button = document.createElement('button');
     button.type = 'button';
-    button.setAttribute('aria-label',text('عرض شهادة: ','View certificate: ') + label(item,'title'));
+    button.setAttribute('aria-label', text('عرض شهادة: ', 'View certificate: ') + label(item, 'title'));
 
     const box = document.createElement('div');
     box.className = 'cert-image';
@@ -477,13 +733,13 @@ const certificates = [
     img.src = path(item);
     img.loading = 'lazy';
     img.decoding = 'async';
-    img.alt = label(item,'title');
+    img.alt = label(item, 'title');
 
-    img.addEventListener('error',() => {
+    img.addEventListener('error', () => {
       img.remove();
       const error = document.createElement('span');
       error.className = 'cert-image-error';
-      error.textContent = text('صورة الشهادة غير متوفرة','Certificate image unavailable');
+      error.textContent = text('صورة الشهادة غير متوفرة', 'Certificate image unavailable');
       box.append(error);
       button.disabled = true;
     });
@@ -495,42 +751,47 @@ const certificates = [
 
     const issuer = document.createElement('div');
     issuer.className = 'cert-issuer';
-    issuer.textContent = label(item,'issuer');
+    issuer.textContent = label(item, 'issuer');
+    if (!issuer.textContent) issuer.hidden = true;
 
     const title = document.createElement('h3');
-    title.textContent = label(item,'title');
+    title.textContent = label(item, 'title');
+    title.dir = 'auto';
 
     const description = document.createElement('p');
-    description.textContent = label(item,'description');
+    description.textContent = label(item, 'description');
+    description.dir = 'auto';
 
     const view = document.createElement('span');
     view.className = 'cert-view';
-    view.textContent = text('عرض الشهادة ↗','View certificate ↗');
+    view.textContent = text('عرض الشهادة ↗', 'View certificate ↗');
 
-    info.append(issuer,title,description,view);
-    button.append(box,info);
-    button.addEventListener('click',() => openViewer(item,button));
+    info.append(issuer, title, description, view);
+    button.append(box, info);
+    button.addEventListener('click', () => openViewer(item, button));
     card.append(button);
     return card;
   }
 
   function render() {
     const q = query.toLocaleLowerCase();
+
     visible = certificates.filter(item => {
       const category = active === 'all' || item.group === active;
       const searchable = [
-        item.ar,item.en,item.issuerAr,item.issuerEn,item.descAr,item.descEn
+        item.ar, item.en, item.issuerAr, item.issuerEn,
+        item.descAr, item.descEn
       ].join(' ').toLocaleLowerCase();
       return category && searchable.includes(q);
     });
 
     grid.replaceChildren();
-    count.textContent = text('عدد الوثائق المعروضة: ','Documents shown: ') + visible.length;
+    count.textContent = text('عدد الوثائق المعروضة: ', 'Documents shown: ') + visible.length;
 
     if (!visible.length) {
       const empty = document.createElement('p');
       empty.className = 'cert-empty';
-      empty.textContent = text('لا توجد شهادات مطابقة للبحث.','No matching certificates found.');
+      empty.textContent = text('لا توجد شهادات مطابقة للبحث.', 'No matching certificates found.');
       grid.append(empty);
       return;
     }
@@ -541,91 +802,120 @@ const certificates = [
   }
 
   function updateLanguage() {
-    search.placeholder = text('ابحث عن شهادة أو جهة إصدار...','Search certificates or issuers...');
-    search.setAttribute('aria-label',search.placeholder);
-    dialog.setAttribute('aria-label',text('عرض الشهادة','Certificate viewer'));
-    close.textContent = text('إغلاق ×','Close ×');
-    close.setAttribute('aria-label',text('إغلاق','Close'));
-    prev.textContent = text('السابق','Previous');
-    next.textContent = text('التالي','Next');
-    original.textContent = text('فتح الأصل ↗','Open original ↗');
-    zoom.textContent = zoomed ? text('تصغير −','Zoom out −') : text('تكبير +','Zoom +');
+    search.placeholder = text('ابحث عن شهادة أو جهة إصدار...', 'Search certificates or issuers...');
+    search.setAttribute('aria-label', search.placeholder);
+    dialog.setAttribute('aria-label', text('عرض الشهادة', 'Certificate viewer'));
+    close.textContent = text('إغلاق ×', 'Close ×');
+    close.setAttribute('aria-label', text('إغلاق', 'Close'));
+    prev.textContent = text('السابق', 'Previous');
+    next.textContent = text('التالي', 'Next');
+    original.textContent = text('فتح الأصل ↗', 'Open original ↗');
+    zoom.textContent = zoomed ? text('تصغير −', 'Zoom out −') : text('تكبير +', 'Zoom +');
     render();
     if (!dialog.hidden) updateViewer();
   }
 
-  filters.addEventListener('click',event => {
+  filters.addEventListener('click', event => {
     const button = event.target.closest('button[data-group]');
     if (!button) return;
+
     active = button.dataset.group;
+
     filters.querySelectorAll('button[data-group]').forEach(b => {
       const selected = b === button;
-      b.classList.toggle('active',selected);
-      b.setAttribute('aria-pressed',String(selected));
+      b.classList.toggle('active', selected);
+      b.setAttribute('aria-pressed', String(selected));
     });
+
     render();
   });
 
-  search.addEventListener('input',event => {
+  search.addEventListener('input', event => {
     query = event.target.value.trim();
     render();
   });
 
-  close.addEventListener('click',closeViewer);
-  dialog.addEventListener('click',event => {
+  close.addEventListener('click', closeViewer);
+
+  dialog.addEventListener('click', event => {
     if (event.target === dialog) closeViewer();
   });
 
-  prev.addEventListener('click',() => {
-    if (current > 0) { current--; updateViewer(); }
-  });
-  next.addEventListener('click',() => {
-    if (current < visible.length - 1) { current++; updateViewer(); }
-  });
-  zoom.addEventListener('click',() => {
-    zoomed = !zoomed;
-    imageWrap.classList.toggle('zoomed',zoomed);
-    zoom.textContent = zoomed ? text('تصغير −','Zoom out −') : text('تكبير +','Zoom +');
+  prev.addEventListener('click', () => {
+    if (current > 0) {
+      current--;
+      updateViewer();
+    }
   });
 
-  document.addEventListener('keydown',event => {
+  next.addEventListener('click', () => {
+    if (current < visible.length - 1) {
+      current++;
+      updateViewer();
+    }
+  });
+
+  zoom.addEventListener('click', () => {
+    zoomed = !zoomed;
+    imageWrap.classList.toggle('zoomed', zoomed);
+    zoom.textContent = zoomed ? text('تصغير −', 'Zoom out −') : text('تكبير +', 'Zoom +');
+  });
+
+  document.addEventListener('keydown', event => {
     if (dialog.hidden) return;
+
     if (event.key === 'Escape') closeViewer();
+
     if (event.key === 'ArrowLeft' && current < visible.length - 1) {
-      current++; updateViewer();
+      current++;
+      updateViewer();
     }
+
     if (event.key === 'ArrowRight' && current > 0) {
-      current--; updateViewer();
+      current--;
+      updateViewer();
     }
+
     if (event.key === 'Tab') {
-      const controls = [zoom,original,close,prev,next].filter(el =>
+      const controls = [zoom, original, close, prev, next].filter(el =>
         !el.disabled && el.getClientRects().length
       );
+
       const first = controls[0];
       const last = controls[controls.length - 1];
+
       if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault(); last.focus();
+        event.preventDefault();
+        last.focus();
       } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault(); first.focus();
+        event.preventDefault();
+        first.focus();
       }
     }
   });
 
-  large.addEventListener('error',() => {
-    caption.textContent = text('تعذر تحميل صورة الشهادة.','Unable to load certificate image.');
+  large.addEventListener('error', () => {
+    caption.textContent = text(
+      'تعذر تحميل صورة الشهادة.',
+      'Unable to load certificate image.'
+    );
   });
 
   filters.querySelectorAll('button[data-group]').forEach(button => {
-    button.setAttribute('aria-pressed',String(button.dataset.group === active));
+    button.setAttribute(
+      'aria-pressed',
+      String(button.dataset.group === active)
+    );
   });
 
-  new MutationObserver(updateLanguage).observe(document.documentElement,{
-    attributes:true,
-    attributeFilter:['lang','dir']
+  new MutationObserver(updateLanguage).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['lang', 'dir']
   });
 
   updateLanguage();
 })();
 </script>
+
 </body>
 </html>
