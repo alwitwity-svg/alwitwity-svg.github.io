@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
+
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,6 +16,7 @@ content="مقالات أحمد جواد وتوت حول حقوق الإنسان 
 <script src="../js/main.js" defer></script>
 
 <style>
+
 .article-wrapper {
   width: min(900px, 92%);
   margin: 60px auto;
@@ -77,6 +79,25 @@ content="مقالات أحمد جواد وتوت حول حقوق الإنسان 
   margin-bottom: 10px;
 }
 
+/* تنسيق الروابط داخل المقالات */
+
+.article-body a {
+  color: #176b5b;
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.article-body a:hover {
+  color: #0d5145;
+}
+
+.article-body a:focus-visible {
+  outline: 3px solid #e0a42e;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
 .article-back {
   display: inline-block;
   margin-top: 40px;
@@ -93,6 +114,7 @@ content="مقالات أحمد جواد وتوت حول حقوق الإنسان 
 }
 
 @media (max-width: 600px) {
+
   .article-wrapper {
     margin: 30px auto;
   }
@@ -100,8 +122,11 @@ content="مقالات أحمد جواد وتوت حول حقوق الإنسان 
   .article-body {
     font-size: 17px;
   }
+
 }
+
 </style>
+
 </head>
 
 <body>
@@ -133,36 +158,52 @@ aria-label="القائمة الرئيسية">
 
 <a href="../index.html"
 data-en="Home"
-data-ar="الرئيسية">الرئيسية</a>
+data-ar="الرئيسية">
+الرئيسية
+</a>
 
 <a href="../about.html"
 data-en="About"
-data-ar="نبذة عني">نبذة عني</a>
+data-ar="نبذة عني">
+نبذة عني
+</a>
 
 <a href="../experience.html"
 data-en="Experience"
-data-ar="الخبرة">الخبرة</a>
+data-ar="الخبرة">
+الخبرة
+</a>
 
 <a href="../certificates.html"
 data-en="Certificates"
-data-ar="الشهادات">الشهادات</a>
+data-ar="الشهادات">
+الشهادات
+</a>
 
 <a href="../education.html"
 data-en="Education"
-data-ar="التعليم">التعليم</a>
+data-ar="التعليم">
+التعليم
+</a>
 
 <a href="../projects.html"
 data-en="Projects"
-data-ar="المشاريع">المشاريع</a>
+data-ar="المشاريع">
+المشاريع
+</a>
 
 <a href="../blog.html"
 class="active"
 data-en="Writing"
-data-ar="مقالات">مقالات</a>
+data-ar="مقالات">
+مقالات
+</a>
 
 <a href="../contact.html"
 data-en="Contact"
-data-ar="تواصل">تواصل</a>
+data-ar="تواصل">
+تواصل
+</a>
 
 </nav>
 
@@ -173,7 +214,9 @@ class="icon-button"
 type="button"
 data-theme-toggle
 aria-label="تغيير المظهر">
+
 <span data-theme-icon>◐</span>
+
 </button>
 
 <button
@@ -184,6 +227,7 @@ English
 </button>
 
 </div>
+
 </header>
 
 <main id="main">
@@ -192,12 +236,17 @@ English
 
 <header class="article-header">
 
-<p id="article-category"
-class="article-category"></p>
+<p
+id="article-category"
+class="article-category">
+</p>
 
-<h1 id="article-title"
+<h1
+id="article-title"
 class="article-title">
+
 جارٍ تحميل المقال...
+
 </h1>
 
 <div class="article-meta">
@@ -205,7 +254,9 @@ class="article-title">
 <span
 data-en="By Ahmed Jawad Witwit"
 data-ar="بقلم: أحمد جواد وتوت">
+
 بقلم: أحمد جواد وتوت
+
 </span>
 
 <span id="article-date"></span>
@@ -218,17 +269,24 @@ data-ar="بقلم: أحمد جواد وتوت">
 id="article-message"
 class="article-message"
 role="status">
+
 جارٍ تحميل محتوى المقال...
+
 </div>
 
-<div id="article-body"
-class="article-body"></div>
+<div
+id="article-body"
+class="article-body">
+</div>
 
-<a href="../blog.html"
+<a
+href="../blog.html"
 class="article-back"
 data-en="← Back to articles"
 data-ar="→ العودة إلى المقالات">
+
 → العودة إلى المقالات
+
 </a>
 
 </article>
@@ -239,157 +297,358 @@ data-ar="→ العودة إلى المقالات">
 
 <div class="page-width footer-inner">
 
-<a class="footer-brand"
+<a
+class="footer-brand"
 href="../index.html">
+
 Ahmed Jawad Witwit
+
 </a>
 
 <p
 data-en="Humanitarian action · Human rights · Governance · Project management"
 data-ar="العمل الإنساني · حقوق الإنسان · الحوكمة · إدارة المشاريع">
+
 العمل الإنساني · حقوق الإنسان · الحوكمة · إدارة المشاريع
+
 </p>
 
 <span>
+
 © <span data-year></span>
 Ahmed Jawad Witwit
+
 </span>
 
 </div>
+
 </footer>
 
 <script>
+
 (function () {
+
 "use strict";
 
+/* قراءة اسم المقال من الرابط */
+
 const params = new URLSearchParams(window.location.search);
+
 const filename = params.get("post");
 
-const titleElement = document.getElementById("article-title");
-const categoryElement = document.getElementById("article-category");
-const dateElement = document.getElementById("article-date");
-const bodyElement = document.getElementById("article-body");
-const messageElement = document.getElementById("article-message");
+/* عناصر الصفحة */
+
+const titleElement =
+document.getElementById("article-title");
+
+const categoryElement =
+document.getElementById("article-category");
+
+const dateElement =
+document.getElementById("article-date");
+
+const bodyElement =
+document.getElementById("article-body");
+
+const messageElement =
+document.getElementById("article-message");
 
 let currentPost = null;
 
+/* تحديد اللغة */
+
 function isArabic() {
+
   return document.documentElement.lang === "ar" ||
          document.documentElement.dir === "rtl";
+
 }
 
+/* جلب النص المناسب للغة */
+
 function getText(post, field) {
+
   if (isArabic()) {
+
     return post[field + "_ar"] ||
            post[field + "_en"] || "";
+
   }
 
   return post[field + "_en"] ||
          post[field + "_ar"] || "";
+
 }
+
+/*
+  عرض النصوص داخل المقال
+
+  يدعم:
+  - النص العادي
+  - النص الغامق
+  - روابط Markdown
+*/
 
 function appendInline(parent, text) {
-  const parts = String(text).split(/(\*\*[^*]+\*\*)/g);
+
+  const parts = String(text).split(
+    /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g
+  );
 
   parts.forEach(part => {
-    if (part.startsWith("**") && part.endsWith("**")) {
-      const strong = document.createElement("strong");
-      strong.textContent = part.slice(2, -2);
+
+    /* النص الغامق */
+
+    if (
+      part.startsWith("**") &&
+      part.endsWith("**")
+    ) {
+
+      const strong =
+      document.createElement("strong");
+
+      strong.textContent =
+      part.slice(2, -2);
+
       parent.appendChild(strong);
-    } else {
-      parent.appendChild(document.createTextNode(part));
+
+      return;
+
     }
+
+    /* روابط Markdown */
+
+    const match = part.match(
+      /^\[([^\]]+)\]\(([^)]+)\)$/
+    );
+
+    if (match) {
+
+      try {
+
+        const parsed = new URL(
+          match[2],
+          window.location.href
+        );
+
+        if (
+          parsed.protocol === "https:" ||
+          parsed.protocol === "http:"
+        ) {
+
+          const link =
+          document.createElement("a");
+
+          link.href = parsed.href;
+
+          link.textContent = match[1];
+
+          link.target = "_blank";
+
+          link.rel = "noopener noreferrer";
+
+          parent.appendChild(link);
+
+          return;
+
+        }
+
+      } catch (error) {
+
+        /* إبقاء الرابط غير الصحيح كنص عادي */
+
+      }
+
+    }
+
+    /* النص العادي */
+
+    parent.appendChild(
+      document.createTextNode(part)
+    );
+
   });
+
 }
 
+/*
+  تحويل محتوى Markdown
+  إلى عناصر HTML آمنة
+*/
+
 function renderMarkdown(text) {
+
   bodyElement.replaceChildren();
 
-  const lines = String(text || "").split(/\r?\n/);
+  const lines =
+  String(text || "").split(/\r?\n/);
+
   let list = null;
+
   let paragraph = null;
 
   function closeBlocks() {
+
     list = null;
     paragraph = null;
+
   }
 
   lines.forEach(line => {
+
     const trimmed = line.trim();
 
     if (!trimmed) {
+
       closeBlocks();
       return;
+
     }
 
-    const heading = trimmed.match(/^(#{1,6})\s+(.+)$/);
+    /* العناوين */
+
+    const heading = trimmed.match(
+      /^(#{1,6})\s+(.+)$/
+    );
 
     if (heading) {
+
       closeBlocks();
-      const level = Math.min(heading[1].length + 1, 6);
-      const h = document.createElement("h" + level);
+
+      const level = Math.min(
+        heading[1].length + 1,
+        6
+      );
+
+      const h =
+      document.createElement("h" + level);
+
       appendInline(h, heading[2]);
+
       bodyElement.appendChild(h);
+
       return;
+
     }
 
-    const unordered = trimmed.match(/^[-*]\s+(.+)$/);
-    const ordered = trimmed.match(/^\d+\.\s+(.+)$/);
+    /* القوائم */
+
+    const unordered = trimmed.match(
+      /^[-*]\s+(.+)$/
+    );
+
+    const ordered = trimmed.match(
+      /^\d+\.\s+(.+)$/
+    );
 
     if (unordered || ordered) {
-      const type = unordered ? "ul" : "ol";
 
-      if (!list || list.tagName.toLowerCase() !== type) {
-        list = document.createElement(type);
+      const type =
+      unordered ? "ul" : "ol";
+
+      if (
+        !list ||
+        list.tagName.toLowerCase() !== type
+      ) {
+
+        list =
+        document.createElement(type);
+
         bodyElement.appendChild(list);
+
       }
 
       paragraph = null;
 
-      const li = document.createElement("li");
-      appendInline(li, unordered ? unordered[1] : ordered[1]);
+      const li =
+      document.createElement("li");
+
+      appendInline(
+        li,
+        unordered ? unordered[1] : ordered[1]
+      );
+
       list.appendChild(li);
+
       return;
+
     }
 
     list = null;
 
+    /* الفقرات */
+
     if (!paragraph) {
-      paragraph = document.createElement("p");
+
+      paragraph =
+      document.createElement("p");
+
       bodyElement.appendChild(paragraph);
+
     } else {
-      paragraph.appendChild(document.createElement("br"));
+
+      paragraph.appendChild(
+        document.createElement("br")
+      );
+
     }
 
     appendInline(paragraph, trimmed);
+
   });
+
 }
 
+/* عرض المقال */
+
 function renderArticle(post) {
-  const title = getText(post, "title");
-  const category = getText(post, "category");
-  const body = getText(post, "body");
+
+  const title =
+  getText(post, "title");
+
+  const category =
+  getText(post, "category");
+
+  const body =
+  getText(post, "body");
 
   titleElement.textContent = title;
-  categoryElement.textContent = category;
-  dateElement.textContent = post.date ? " | " + post.date : "";
 
-  document.title = title + " | Ahmed Jawad Witwit";
+  categoryElement.textContent = category;
+
+  dateElement.textContent =
+  post.date ? " | " + post.date : "";
+
+  document.title =
+  title + " | Ahmed Jawad Witwit";
 
   renderMarkdown(body);
 
+  /* صورة المقال */
+
   if (post.cover) {
-    const img = document.createElement("img");
+
+    const img =
+    document.createElement("img");
+
     img.src = post.cover;
+
     img.alt = title;
+
     img.className = "article-cover";
+
     bodyElement.prepend(img);
+
   }
 
   messageElement.hidden = true;
+
 }
 
+/* عرض رسالة الخطأ */
+
 function showError() {
+
   titleElement.textContent = isArabic()
     ? "تعذر فتح المقال"
     : "Unable to open article";
@@ -399,9 +658,13 @@ function showError() {
   messageElement.textContent = isArabic()
     ? "تعذر تحميل المقال. يرجى التأكد من الرابط ووجود ملف المقال."
     : "The article could not be loaded. Please check the link.";
+
 }
 
+/* تحميل المقال من JSON */
+
 async function loadArticle() {
+
   if (
     !filename ||
     !filename.endsWith(".json") ||
@@ -409,48 +672,79 @@ async function loadArticle() {
     filename.includes("\\") ||
     filename.includes("..")
   ) {
+
     showError();
     return;
+
   }
 
   try {
+
     const response = await fetch(
-      "../content/posts/" + encodeURIComponent(filename)
+      "../content/posts/" +
+      encodeURIComponent(filename)
     );
 
     if (!response.ok) {
+
       throw new Error("Article not found");
+
     }
 
     const post = await response.json();
 
-    if (!post || typeof post !== "object" || Array.isArray(post)) {
+    if (
+      !post ||
+      typeof post !== "object" ||
+      Array.isArray(post)
+    ) {
+
       throw new Error("Invalid article");
+
     }
 
     currentPost = post;
+
     renderArticle(post);
 
   } catch (error) {
+
     console.error(error);
+
     showError();
+
   }
+
 }
 
-const observer = new MutationObserver(function () {
-  if (currentPost) {
-    renderArticle(currentPost);
-  }
-});
+/* تحديث المقال عند تغيير اللغة */
 
-observer.observe(document.documentElement, {
-  attributes: true,
-  attributeFilter: ["lang", "dir"]
-});
+const observer = new MutationObserver(
+  function () {
+
+    if (currentPost) {
+
+      renderArticle(currentPost);
+
+    }
+
+  }
+);
+
+observer.observe(
+  document.documentElement,
+  {
+    attributes: true,
+    attributeFilter: ["lang", "dir"]
+  }
+);
+
+/* تشغيل تحميل المقال */
 
 loadArticle();
 
 })();
+
 </script>
 
 </body>
