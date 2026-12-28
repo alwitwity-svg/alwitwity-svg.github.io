@@ -60,31 +60,33 @@
           I welcome recruitment, partnership, programme management, and advisory conversations with international
           organizations, UN agencies, INGOs, and development programmes.</p>
         <p class="contact-disclaimer"
-          data-en="The form opens a pre-filled email draft in your email application. Review and send it there; this website does not store messages."
-          data-ar="يفتح النموذج مسودة بريد إلكتروني جاهزة في تطبيق البريد لديك. راجعها وأرسلها من هناك؛ ولا يخزّن هذا الموقع الرسائل.">
-          The form opens a pre-filled email draft in your email application. Review and send it there; this website does
-          not store messages.</p>
+          data-en="Fill out the form to send your message directly to my inbox, or use the direct email button below."
+          data-ar="املأ النموذج لإرسال رسالتك مباشرة إلى بريدي الإلكتروني، أو استخدم زر المراسلة المباشرة أدناه.">
+          Fill out the form to send your message directly to my inbox, or use the direct email button below.</p>
         <div style="margin-top: 1.5rem;">
           <a class="button button-primary" 
-             href="mailto:alwitwity@gmail.com" 
-             data-en="Send Direct Email (alwitwity@gmail.com)" 
-             data-ar="راسلني مباشرة عبر البريد (alwitwity@gmail.com)">
-            Send Direct Email (alwitwity@gmail.com)
+             href="mailto:contact@alwitwity.com" 
+             data-en="Send Direct Email (contact@alwitwity.com)" 
+             data-ar="راسلني مباشرة عبر البريد (contact@alwitwity.com)">
+            Send Direct Email (contact@alwitwity.com)
           </a>
         </div>
       </div>
-      <form class="contact-form" data-contact-form><label for="contact-name" data-en="Your name" data-ar="الاسم">Your
-          name</label><input id="contact-name" name="name" autocomplete="name" required><label for="contact-email"
-          data-en="Email address" data-ar="البريد الإلكتروني">Email address</label><input id="contact-email"
-          name="email" type="email" autocomplete="email" required><label for="contact-message"
-          data-en="How can we work together?" data-ar="كيف يمكننا التعاون؟">How can we work together?</label><textarea
-          id="contact-message" name="message" rows="5" required></textarea><button class="button button-primary"
-          type="submit" data-en="Prepare message" data-ar="إعداد الرسالة">Prepare message</button>
-        <p class="form-hint" role="status" data-contact-status
-          data-en="Submitting opens a pre-filled draft in your email application; review and send it there. The site does not store messages."
-          data-ar="يفتح الإرسال مسودة جاهزة في تطبيق البريد؛ راجعها وأرسلها من هناك. لا يخزّن الموقع الرسائل.">
-          Submitting opens a pre-filled draft in your email application; review and send it there. The site does not
-          store messages.</p>
+      <form class="contact-form" action="https://formsubmit.co" method="POST">
+        <input type="hidden" name="_subject" value="New message from alwitwity.com">
+        <input type="hidden" name="_captcha" value="false">
+        <label for="contact-name" data-en="Your name" data-ar="الاسم">Your name</label>
+        <input id="contact-name" name="name" autocomplete="name" required>
+        <label for="contact-email" data-en="Email address" data-ar="البريد الإلكتروني">Email address</label>
+        <input id="contact-email" name="email" type="email" autocomplete="email" required>
+        <label for="contact-message" data-en="How can we work together?" data-ar="كيف يمكننا التعاون؟">How can we work together?</label>
+        <textarea id="contact-message" name="message" rows="5" required></textarea>
+        <button class="button button-primary" type="submit" data-en="Send message" data-ar="إرسال الرسالة">Send message</button>
+        <p class="form-hint" role="status"
+          data-en="Your message will be sent directly to my inbox."
+          data-ar="سيتم إرسال رسالتك مباشرة إلى بريدي الإلكتروني.">
+          Your message will be sent directly to my inbox.
+        </p>
       </form>
     </section>
   </main>
